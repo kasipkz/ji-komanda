@@ -25,6 +25,10 @@ h1{font-size:20px;margin:0}h1 span{color:#60a5fa}.sub{color:#9fb0c7;font-size:12
 .btn{flex:1;border:0;border-radius:12px;padding:13px;background:#2563eb;color:#fff;font-weight:800;font-family:inherit;cursor:pointer}
 .btn.green{background:#16a34a}.btn.red{background:#334155}.btn.pink{background:#fe2c55}
 .btn:disabled{opacity:.5}
+.fileBox{margin-top:10px;background:#0d1424;border:1px dashed #334155;border-radius:14px;padding:12px}
+.fileBox label{font-weight:800;display:block;margin-bottom:6px}
+.fileBox input{width:100%;color:#dbeafe}
+.fileBox small{color:#9fb0c7}
 #cv{width:100%;max-width:280px;aspect-ratio:9/16;background:#000;border-radius:16px;display:none;margin:12px auto}
 #preview{width:100%;max-width:280px;aspect-ratio:9/16;background:#000;border-radius:16px;display:none;margin:12px auto}
 .prog{height:14px;background:#1a1e26;border-radius:99px;overflow:hidden;margin-top:10px;display:none}
@@ -40,6 +44,12 @@ h1{font-size:20px;margin:0}h1 span{color:#60a5fa}.sub{color:#9fb0c7;font-size:12
 <div class="final" id="final"><h2>✅ Дайын контент! Мақұлдайсың ба?</h2><pre id="pack"></pre>
 <div class="row"><button class="btn green" onclick="approve()">✅ Мақұлдаймын</button><button class="btn red" onclick="run()">🔄 Қайта жаса</button></div>
 <div id="after" style="display:none">
+<div class="fileBox"><label>🎨 Фон фотосы</label>
+<input id="bgPics" type="file" accept="image/*" multiple>
+<small>Бірнеше фото таңдасаң, кезекпен ауысып тұрады. Таңдамасаң түрлі түсті фон болады.</small></div>
+<div class="fileBox"><label>🎵 Музыка</label>
+<input id="musicFile" type="file" accept="audio/*">
+<small>Өз музыкаңды сал. Салмасаң жеңіл ырғақ өзі қосылады.</small></div>
 <button class="big" id="videoBtn" onclick="makeVideo()" style="background:linear-gradient(90deg,#fe2c55,#7c3aed)">🎬 Видеоны өздерің жасаңдар!</button>
 <canvas id="cv" width="720" height="1280"></canvas>
 <div class="prog" id="prog"><i id="progBar"></i></div>
@@ -60,8 +70,9 @@ const A=[
 {name:'Ержан',role:'🎤 Дауыс мәтіні',img:'erzhan.jpg',ep:'/speak-male'},
 {name:'СяоСяо',role:'🎬 Монтаж',img:'xiaoxiao.jpg',ep:'/speak'},
 {name:'Медина',role:'📣 Жариялау',img:'medina.jpg',ep:'/speak'}];
-let R={},audio=null,videoBlob=null,videoUrl=null,videoExt='mp4',TOPIC='';
+let R={},audio=null,videoBlob=null,videoUrl=null,videoExt='mp4',TOPIC='',faceImg=null;
 grid.innerHTML=A.map((a,i)=>`<button class="agent ${i==4?'wide':''}" id="ag${i}"><img src="${a.img}"><span class="shade"></span><span class="badge" id="bd${i}">● Сөйлеп жатыр</span><span class="info"><b>${a.name}</b><small>${a.role}</small></span></button>`).join('');
+(function(){let im=new Image();im.onload=()=>faceImg=im;im.src='erzhan.jpg';})();
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 async function aiOnce(t){
  let r=await fetch(W+'/',{method:'POST',headers:{'Content-Type':'application/json'},
@@ -114,26 +125,45 @@ async function run(){
  final.style.display='block';window.scrollTo(0,document.body.scrollHeight);
  await speak(4,'Ержан, контент дайын! Мақұлдайсың ба?');
  go.disabled=false}
-function approve(){after.style.display='block';speak(4,'Керемет! Енді видеоны жасаймыз!');videoBtn.scrollIntoView({behavior:'smooth'})}
+function approve(){after.style.display='block';speak(4,'Керемет! Фон мен музыканы таңдап, видеоны жаса!');videoBtn.scrollIntoView({behavior:'smooth'})}
 async function copyCap(){try{await navigator.clipboard.writeText(R.publish);alert('Көшірілді! TikTok-та қойып жібер.')}catch(e){prompt('Көшіріп ал:',R.publish)}}
 function dl(){let b=new Blob([pack.textContent],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='ji-komanda-kontent.txt';a.click()}
 
 const ctx=cv.getContext('2d');
-function draw(txt,p){
+function draw(txt,p,bg){
  const Wd=720,H=1280;
- const g=ctx.createLinearGradient(0,0,Wd,H);
- g.addColorStop(0,'#2b1055');g.addColorStop(.55,'#7b2ff7');g.addColorStop(1,'#f107a3');
- ctx.fillStyle=g;ctx.fillRect(0,0,Wd,H);
- ctx.fillStyle='#ffffff18';
- [[120,220,170],[640,480,110],[150,1050,220],[610,1120,90]].forEach(([x,y,r],i)=>{
- ctx.beginPath();ctx.arc(x,y+Math.sin(p*Math.PI+i)*30,r,0,7);ctx.fill();});
+ if(bg){
+  const k=Math.max(Wd/bg.width,H/bg.height)*(1+p*.06),w=bg.width*k,h=bg.height*k;
+  ctx.drawImage(bg,(Wd-w)/2,(H-h)/2,w,h);
+  ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(0,0,Wd,H);
+ }else{
+  const g=ctx.createLinearGradient(0,0,Wd,H);
+  g.addColorStop(0,'#2b1055');g.addColorStop(.55,'#7b2ff7');g.addColorStop(1,'#f107a3');
+  ctx.fillStyle=g;ctx.fillRect(0,0,Wd,H);
+  ctx.fillStyle='#ffffff18';
+  [[120,220,170],[640,480,110],[150,1050,220],[610,1120,90]].forEach(([x,y,r],i)=>{
+  ctx.beginPath();ctx.arc(x,y+Math.sin(p*Math.PI+i)*30,r,0,7);ctx.fill();});
+ }
+ /* 👤 Ержанның беті */
+ if(faceImg){
+  const cx=Wd/2,cy=250+Math.sin(p*Math.PI*2)*8,r=130;
+  ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.clip();
+  const k=Math.max((r*2)/faceImg.width,(r*2)/faceImg.height);
+  ctx.drawImage(faceImg,cx-faceImg.width*k/2,cy-faceImg.height*k/2-40,faceImg.width*k,faceImg.height*k);
+  ctx.restore();
+  ctx.lineWidth=8;ctx.strokeStyle='#22c55e';
+  ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke();
+  ctx.font='900 34px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.lineWidth=8;ctx.strokeStyle='#000';ctx.strokeText('Ержан',cx,cy+r+42);
+  ctx.fillStyle='#fff';ctx.fillText('Ержан',cx,cy+r+42);
+ }
  ctx.font='900 58px system-ui';ctx.textAlign='left';ctx.textBaseline='middle';
  const rows=[[]];let width=0;
  txt.split(/\s+/).filter(Boolean).forEach((w,i)=>{
  const n=ctx.measureText(w+' ').width;
  if(width+n>Wd*0.84&&width){rows.push([]);width=0;}
  rows[rows.length-1].push([w,n,i]);width+=n;});
- const top=H/2-(rows.length-1)*44;
+ const top=H*0.68-(rows.length-1)*44;
  ctx.lineJoin='round';ctx.lineWidth=12;ctx.strokeStyle='#000';
  rows.forEach((r,j)=>{let x=Wd/2-r.reduce((a,w)=>a+w[1],0)/2;
  r.forEach(([w,n,i])=>{ctx.strokeText(w,x,top+j*88);
@@ -144,6 +174,17 @@ function chunks(text){
  s.forEach(x=>{let w=x.split(' ');
  for(let i=0;i<w.length;i+=7)out.push(w.slice(i,i+7).join(' '));});
  return out.length?out:[text];}
+function startBeat(ac,dest){
+ let gain=ac.createGain();gain.gain.value=.12;gain.connect(dest);gain.connect(ac.destination);
+ let notes=[262,330,392,330],step=0;
+ let timer=setInterval(()=>{
+  let o=ac.createOscillator(),g=ac.createGain();
+  o.type='sine';o.frequency.value=notes[step%4];
+  g.gain.setValueAtTime(.9,ac.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.35);
+  o.connect(g);g.connect(gain);o.start();o.stop(ac.currentTime+.4);step++;
+ },500);
+ return ()=>clearInterval(timer);}
 async function makeVideo(){
  if(!R.voice){alert('Алдымен команда контент жасасын!');return}
  videoBtn.disabled=true;videoBtn.textContent='🎬 СяоСяо монтаждап жатыр...';
@@ -152,6 +193,7 @@ async function makeVideo(){
  document.getElementById('bd3').textContent='● Монтаждап жатыр';
  let parts=chunks(R.voice);
  try{
+  let bgs=await Promise.all([...bgPics.files].map(f=>createImageBitmap(f)));
   let audios=[];
   for(let i=0;i<parts.length;i++){
    progBar.style.width=Math.round(i/parts.length*40)+'%';
@@ -167,20 +209,31 @@ async function makeVideo(){
   let dest=ac.createMediaStreamDestination();
   let stream=cv.captureStream(30);
   dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+  /* 🎵 музыка */
+  let stopMusic=null,musicAudio=null;
+  if(musicFile.files[0]){
+   musicAudio=new Audio(URL.createObjectURL(musicFile.files[0]));
+   musicAudio.loop=true;musicAudio.volume=.18;
+   let ms=ac.createMediaElementSource(musicAudio);
+   ms.connect(dest);ms.connect(ac.destination);
+   musicAudio.play().catch(()=>{});
+  }else stopMusic=startBeat(ac,dest);
   let rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:2500000}),data=[];
   rec.ondataavailable=e=>{if(e.data.size)data.push(e.data)};
   let done=new Promise(r=>rec.onstop=r);
-  draw(parts[0],0);rec.start(250);
+  draw(parts[0],0,bgs[0]);rec.start(250);
   for(let i=0;i<parts.length;i++){
    progBar.style.width=(40+Math.round((i+1)/parts.length*60))+'%';
    let a=new Audio(audios[i]);
    let src=ac.createMediaElementSource(a);
    src.connect(dest);src.connect(ac.destination);
-   let start=Date.now();
-   let timer=setInterval(()=>draw(parts[i],Math.min(1,(Date.now()-start)/3000)),200);
+   let start=Date.now(),bg=bgs.length?bgs[i%bgs.length]:null;
+   let timer=setInterval(()=>draw(parts[i],Math.min(1,(Date.now()-start)/3000),bg),200);
    await new Promise(res=>{a.onended=res;a.onerror=res;a.play().catch(res)});
-   clearInterval(timer);draw(parts[i],1);
+   clearInterval(timer);draw(parts[i],1,bg);
    await new Promise(r=>setTimeout(r,250));}
+  if(stopMusic)stopMusic();
+  if(musicAudio)musicAudio.pause();
   rec.stop();await done;try{ac.close()}catch(e){}
   videoExt=mime.includes('mp4')?'mp4':'webm';
   videoBlob=new Blob(data,{type:mime});
@@ -188,8 +241,8 @@ async function makeVideo(){
   videoUrl=URL.createObjectURL(videoBlob);
   preview.src=videoUrl;preview.style.display='block';
   dlRow.style.display='flex';prog.style.display='none';
-  msg(3,'Видео дайын! 🎬 Жүктеп алып, TikTok-қа сала бер!');
-  await speak(3,'Видео дайын! Жүктеп алып, ТикТокқа сала бер!');
+  msg(3,'Видео дайын! 🎬 Фон, бет, музыка бәрі бар!');
+  await speak(3,'Видео дайын! Фон, бет, музыка бәрі бар!');
   preview.scrollIntoView({behavior:'smooth'});
  }catch(e){alert('Видео қатесі: '+e.message);prog.style.display='none';}
  document.getElementById('ag3').classList.remove('active');
