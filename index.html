@@ -1,162 +1,79 @@
-<!doctype html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Менің TikTok командам</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(600px 400px at 80% 0,#123,#05070d);color:#fff;font:15px system-ui}
-.app{max-width:520px;margin:auto;padding:14px}
-header{display:flex;align-items:center;gap:10px}.logo{width:46px;height:46px;border-radius:50%;background:#000;border:2px solid #25f4ee;box-shadow:3px 3px 0 #fe2c55;display:grid;place-items:center;font-size:24px}
-h1{font-size:20px;margin:0;line-height:1.15}h1 span{color:#25f4ee}.sub{color:#9fb0c7;font-size:12px;margin-top:3px}.dot{color:#22c55e}
-.timer{margin-left:auto;background:#0d1424;border:1px solid #263247;border-radius:20px;padding:7px 12px;font-weight:700}.timer i{color:#fe2c55;font-style:normal}
-.cam{position:relative;margin-top:14px;border-radius:20px;overflow:hidden;background:#111827;aspect-ratio:16/10;border:2px solid #fe2c55;box-shadow:0 0 24px #fe2c5555}
-.cam video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
-.chip{position:absolute;left:10px;bottom:10px;background:#000b;padding:6px 12px;border-radius:14px}.chip small{display:block;color:#9fb0c7}
-.camtag{position:absolute;right:10px;top:10px;background:#000b;padding:5px 10px;border-radius:16px;font-size:12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.agent{position:relative;border:2px solid #263247;border-radius:18px;overflow:hidden;padding:0;background:#0d1424;color:#fff;aspect-ratio:4/3;text-align:left;font-family:inherit;cursor:pointer}
+<!doctype html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ЖИ Команда — Өздері жасайды</title>
+<style>*{box-sizing:border-box}body{margin:0;background:radial-gradient(600px 400px at 80% 0,#123,#05070d);color:#fff;font:15px system-ui}.app{max-width:520px;margin:auto;padding:14px}
+header{display:flex;align-items:center;gap:10px}.logo{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7dd3fc,#1d4ed8);display:grid;place-items:center;font-size:24px}
+h1{font-size:20px;margin:0}h1 span{color:#60a5fa}.sub{color:#9fb0c7;font-size:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.agent{position:relative;border:2px solid #263247;border-radius:18px;overflow:hidden;padding:0;background:#0d1424;color:#fff;aspect-ratio:4/3;text-align:left}
 .agent img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
-.agent .shade{position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(transparent,#000d)}
-.agent .info{position:absolute;left:12px;bottom:9px}.agent .info b{display:block;font-size:16px}.agent .info small{color:#bfdbfe}
-.agent.active{border-color:#22c55e;box-shadow:0 0 18px #22c55e88}
-.agent.speaking{animation:pulse 1s infinite}
-.agent.speaking img{animation:zoom 1.6s ease-in-out infinite alternate}
-@keyframes pulse{0%,100%{box-shadow:0 0 10px #22c55e66}50%{box-shadow:0 0 30px #22c55e}}
-@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.07)}}
-.badge{position:absolute;right:8px;top:8px;background:#000b;border-radius:16px;padding:4px 9px;font-size:11px;display:none;z-index:2}
-.agent.speaking .badge{display:block}
+.shade{position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(transparent,#000d)}
+.info{position:absolute;left:12px;bottom:9px}.info b{display:block}.info small{color:#bfdbfe}
+.agent.active{border-color:#22c55e;box-shadow:0 0 18px #22c55e88}.agent.done{border-color:#2563eb}
+.badge{position:absolute;right:8px;top:8px;background:#000b;border-radius:16px;padding:4px 9px;font-size:11px;display:none}.agent.active .badge,.agent.done .badge{display:block}
 .wide{grid-column:1/-1;width:72%;justify-self:center;aspect-ratio:16/9}
-.styles{margin-top:14px;background:#0d1424;border:1px solid #263247;border-radius:18px;padding:12px}
-.styles h2{font-size:16px;margin:0 0 4px}.styles p{margin:0 0 10px;color:#9fb0c7;font-size:13px}
-.styleRow{display:flex;flex-wrap:wrap;gap:7px}
-.styleBtn{border:1px solid #334155;background:#111c30;color:#dbeafe;border-radius:99px;padding:8px 13px;font-weight:700;font-family:inherit;cursor:pointer}
-.styleBtn.on{background:#fe2c55;border-color:#fe2c55;color:#fff}
-.status{display:flex;gap:10px;align-items:flex-start;margin-top:14px;background:#0b1b33;border:1px solid #1d4ed8;border-radius:18px;padding:12px;min-height:66px}
-.status img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:top}
-.status .st{color:#22c55e;font-weight:700}.status p{margin:3px 0 0;color:#dbeafe;line-height:1.4}
-.row{display:flex;gap:8px;margin-top:12px}.row input{flex:1;background:#0d1424;border:1px solid #263247;border-radius:14px;color:#fff;padding:13px;font-size:16px;min-width:0;font-family:inherit}
-.btn{border:0;border-radius:14px;padding:13px 18px;background:#fe2c55;color:#fff;font-weight:800;font-family:inherit;cursor:pointer}
-.teamRow{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px}
-.teamBtn{border:0;border-radius:16px;padding:16px;background:linear-gradient(90deg,#25f4ee,#fe2c55);color:#fff;font-weight:900;font-size:16px;font-family:inherit;cursor:pointer;text-shadow:0 1px 4px #0008}
-.teamBtn:disabled{opacity:.55}
-.voiceBtn{border:1px solid #fe2c55;border-radius:16px;padding:0 18px;background:#2a0a14;color:#fff;font-size:22px;cursor:pointer}
-.history{margin-top:16px}.history h2{font-size:17px;margin:0 0 8px}
-.histItem{display:flex;gap:10px;background:#0d1424;border:1px solid #263247;border-radius:16px;padding:11px;margin-bottom:8px;line-height:1.45}
-.histItem img{width:40px;height:40px;flex:0 0 40px;border-radius:50%;object-fit:cover;object-position:top}
-.histItem b{color:#25f4ee}.histItem.me{border-color:#fe2c55;background:#1d0a12}
-.histEmpty{color:#9fb0c7;background:#0d1424;border:1px dashed #263247;border-radius:16px;padding:14px;text-align:center}
-.copyBtn{width:100%;margin-top:6px;border:0;border-radius:16px;padding:15px;background:linear-gradient(180deg,#22c55e,#15803d);color:#fff;font-weight:900;font-size:16px;font-family:inherit;cursor:pointer;display:none}
-.bar{display:flex;justify-content:center;gap:22px;margin:18px 0 6px}
-.round{width:58px;height:58px;border-radius:50%;border:1px solid #334155;background:#0d1424;color:#fff;font-size:23px;cursor:pointer}
-.end{background:#ef4444;border:0;box-shadow:0 0 20px #ef444488}
+.box{margin-top:14px;background:#0b1b33;border:1px solid #1d4ed8;border-radius:18px;padding:13px}
+.box input,.box select{width:100%;background:#0d1424;border:1px solid #263247;border-radius:12px;color:#fff;padding:12px;margin-top:8px}
+.big{width:100%;margin-top:10px;border:0;border-radius:14px;padding:15px;background:linear-gradient(90deg,#2563eb,#22c55e);color:#fff;font-weight:900;font-size:16px}
+.big:disabled{opacity:.5}
+.feed{margin-top:14px;display:grid;gap:9px}
+.msg{display:flex;gap:10px;background:#0d1424;border:1px solid #263247;border-radius:16px;padding:11px}
+.msg img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:top;flex:0 0 42px}
+.msg b{color:#7dd3fc}.msg p{margin:3px 0 0;color:#dbeafe;line-height:1.45;white-space:pre-wrap}
+.final{display:none;margin-top:14px;background:#0c2418;border:1px solid #22c55e;border-radius:18px;padding:14px}
+.final h2{margin:0 0 8px;font-size:17px}.final pre{white-space:pre-wrap;color:#dbeafe;font:14px system-ui;line-height:1.5}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{flex:1;border:0;border-radius:12px;padding:13px;background:#2563eb;color:#fff;font-weight:800}
+.btn.green{background:#16a34a}.btn.red{background:#334155}
 </style></head><body><div class="app">
-<header><div class="logo">♪</div><div><h1>Менің TikTok<br><span>командам</span></h1><div class="sub">5 ЖИ көмекші бірге <span class="dot">●</span> онлайн</div></div><div class="timer"><i>●</i> <span id="timer">00:00</span></div></header>
-<div class="cam"><video id="cam" autoplay playsinline muted></video><span class="camtag"><span class="dot">●</span> Камера</span><span class="chip"><b>Ержан</b><small>Сіз</small></span></div>
+<header><div class="logo">💡</div><div><h1>ЖИ <span>команда</span></h1><div class="sub">Өздері сөйлесіп, контент жасайды</div></div></header>
 <div class="grid" id="grid"></div>
-
-<div class="styles">
-<h2>🎬 Монтаж стилін таңда</h2>
-<p>Таңдалған стиль: <b id="styleName" style="color:#25f4ee">Диалог</b> · команда осы стильмен жоспар жасайды</p>
-<div class="styleRow" id="styleRow"></div>
-</div>
-
-<div class="status"><img id="ava" src="aisultan.jpg"><div><b id="sname">Айсұлтан</b> · <span class="st" id="sstate">Дайын</span><p id="stext">TikTok тақырыбын жаз немесе дауыспен айт.</p></div></div>
-<div class="row"><input id="q" placeholder="TikTok тақырыбы: палау, кафе..."><button class="btn" onclick="ask()">Жіберу ➤</button></div>
-<div class="teamRow">
-<button class="teamBtn" id="teamBtn" onclick="askTeam()">♪ TikTok жоспарын жасау</button>
-<button class="voiceBtn" onclick="micTeam()" title="Дауыспен тақырып айту">🎤</button>
-</div>
-<div class="history">
-<h2>💬 Сөйлесу тарихы</h2>
-<div id="histList"><div class="histEmpty">Әлі ештеңе жоқ. Тақырып бер 👆</div></div>
-<button class="copyBtn" id="copyBtn" onclick="copyPlan()">📋 TikTok жоспарын көшіру</button>
-</div>
-<div class="bar"><button class="round" onclick="mic()">🎤</button><button class="round" onclick="camera()">📹</button><button class="round end" onclick="endCall()">📞</button></div>
+<div class="box"><b>🎯 Видео тақырыбы</b>
+<input id="topic" placeholder="Мысалы: үйде ақша үнемдеудің 3 жолы">
+<select id="aud"><option>Барлық адамға</option><option>Жастарға</option><option>Аналарға</option><option>Кәсіпкерлерге</option></select>
+<button class="big" id="go" onclick="run()">🚀 Команда, өздерің жасаңдар!</button></div>
+<div class="feed" id="feed"></div>
+<div class="final" id="final"><h2>✅ Дайын контент! Мақұлдайсың ба?</h2><pre id="pack"></pre>
+<div class="row"><button class="btn green" onclick="approve()">✅ Мақұлдаймын</button><button class="btn red" onclick="run()">🔄 Қайта жаса</button></div>
+<div class="row" id="after" style="display:none">
+<button class="btn" onclick="copyCap()">📋 Атау+сипаттама көшіру</button>
+<button class="btn" onclick="dl()">⬇️ Сценарий жүктеу</button>
+<button class="btn green" onclick="window.open('https://www.tiktok.com/upload','_blank')">🎵 TikTok-қа жүктеу</button></div>
+<p style="color:#9fb0c7;font-size:12px">Видео файлын студияңның «Видео» бөлімінде сценариймен жасап, сосын TikTok-қа саласың. TikTok автоматты салуға рұқсат бермейді, сондықтан соңғы батырманы өзің басасың.</p></div>
 </div><script>
 const W='https://3dauavirtualstudioai.fokuskadam.workers.dev';
-const STYLES=['Диалог','Жылдам сөз','Қимыл','Бірінші бет','Кіріспе','Уақыт өлшемі','Іспен көрсету','Өнеге','Қайталан көр','Бір сәт','Орта','Скимен','Үлгі тәртіп','Жеке тәжірибе','Сатира','Асүй','Дыбыс','До/После','Сұрақ-жауап','Тізім'];
-let style='Диалог';
 const A=[
-{name:'Айсұлтан',role:'💡 TikTok идеясы',img:'aisultan.jpg',ep:'/speak-boy',hi:'Сәлем! Мен Айсұлтан! TikTok-қа тақырып айт, тренд идея табамын!',sys:'Сен Айсұлтансың, TikTok идеяшысы. Қазақша қысқа, көңілді, 2-3 сөйлем. TikTok-та өтетін нақты видео идеясын ұсын.'},
-{name:'Мөлдір',role:'✒️ Ілмек + сценарий',img:'moldir.jpg',ep:'/speak',hi:'Сәлем! Мен Мөлдір! Алғашқы үш секундта ұстап қалатын ілмек жазамын!',sys:'Сен Мөлдірсің, TikTok сценаристі. Қазақша қысқа, 2-3 сөйлем. Алғашқы 3 секундтық ілмек сөз бен қысқа сценарий бер.'},
-{name:'Ержан',role:'🎤 Камера мәтіні',img:'erzhan.jpg',ep:'/speak-male',hi:'Сәлем! Мен Ержан! Камера алдында айтатын мәтінді дайындаймын!',sys:'Сен Ержансың, TikTok жүргізушісі. Қазақша қысқа, сенімді. Камера алдында 20-30 секунд айтатын дайын мәтін бер.'},
-{name:'СяоСяо',role:'🎬 Монтаж стилі',img:'xiaoxiao.jpg',ep:'/speak',hi:'Сәлем! Мен Сяо Сяо! Таңдаған стиліңмен монтаждаймын!',sys:'Сен СяоСяосың, TikTok монтажшысы. Қазақша қысқа жауап бер. Таңдалған монтаж стилі бойынша кадр, субтитр, дыбыс кеңесін бер.'},
-{name:'Медина',role:'📣 Сипаттама + хэштег',img:'medina.jpg',ep:'/speak',hi:'Сәлем! Мен Медина! TikTok сипаттамасы мен хэштег дайындаймын!',sys:'Сен Мединасың, TikTok жариялаушысы. Қазақша қысқа жауап бер. Дайын сипаттама, 5 хэштег және салу уақытын айт.'}];
-let cur=0,audio=null,sec=0,speaking=false,teamRunning=false,planText='';
-setInterval(()=>{sec++;timer.textContent=String(sec/60|0).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')},1000);
-grid.innerHTML=A.map((a,i)=>`<button class="agent ${i==4?'wide':''}" onclick="pick(${i})"><img src="${a.img}"><span class="shade"></span><span class="badge">● Сөйлеп жатыр</span><span class="info"><b>${a.name}</b><small>${a.role}</small></span></button>`).join('');
-function renderStyles(){
-styleRow.innerHTML=STYLES.map(s=>`<button class="styleBtn ${s===style?'on':''}" onclick="setStyle('${s}')">${s}</button>`).join('');
-styleName.textContent=style;}
-function setStyle(s){style=s;renderStyles();cur=3;mark();show('Стиль таңдалды','🎬 '+s+' стилімен жасаймыз. Енді тақырып бер.')}
-function mark(){document.querySelectorAll('.agent').forEach((e,i)=>{e.classList.toggle('active',i==cur);e.classList.toggle('speaking',i==cur&&speaking)});ava.src=A[cur].img;sname.textContent=A[cur].name}
-function show(state,t){sstate.textContent=state;stext.textContent=t}
-function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
-function addHistory(name,text,img,me){
-let empty=histList.querySelector('.histEmpty');if(empty)empty.remove();
-let d=document.createElement('div');d.className='histItem'+(me?' me':'');
-d.innerHTML=(img?`<img src="${img}">`:'<div style="font-size:30px">👤</div>')+
-`<div><b>${esc(name)}</b><br>${esc(text)}</div>`;
-histList.appendChild(d);d.scrollIntoView({behavior:'smooth',block:'nearest'});}
-function speak(t){
-return new Promise(async resolve=>{
-speaking=true;mark();show('Сөйлеп жатыр',t);
-try{
-if(audio)audio.pause();
-let r=await fetch(W+A[cur].ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t.slice(0,190)})});
-if(!r.ok)throw 0;
-audio=new Audio(URL.createObjectURL(await r.blob()));
-audio.onended=()=>{speaking=false;mark();show('Тыңдап тұрмын',t);resolve()};
-audio.onerror=()=>{speaking=false;mark();resolve()};
-await audio.play();
-}catch(e){speaking=false;mark();show('Дауыс шықпады',t);resolve()}
-});}
-function pick(i){if(teamRunning)return;cur=i;mark();addHistory(A[i].name,A[i].hi,A[i].img);speak(A[i].hi)}
-async function aiAnswer(i,prompt){
-let r=await fetch(W+'/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:A[i].sys+' '+prompt})});
-let d=await r.json();
-return d.candidates[0].content.parts[0].text.replace(/\*\*/g,'').trim();}
-async function ask(){
-let t=q.value.trim();if(!t||teamRunning)return;q.value='';
-addHistory('Ержан (сіз)',t,null,true);show('Бір сәт...',t);
-try{let ans=await aiAnswer(cur,'TikTok тақырыбы: '+t+'. Монтаж стилі: '+style);addHistory(A[cur].name,ans,A[cur].img);speak(ans)}
-catch(e){show('Қате','AI жауап бермеді, қайталап көр.')}}
-q.onkeydown=e=>{if(e.key=='Enter')ask()};
-async function askTeam(){
-let topic=q.value.trim();
-if(!topic){alert('Алдымен TikTok тақырыбын жаз немесе 🎤 басып айт.');q.focus();return}
-if(teamRunning)return;
-teamRunning=true;teamBtn.disabled=true;teamBtn.textContent='♪ Команда жасап жатыр...';q.value='';
-addHistory('Ержан (сіз)','♪ TikTok: '+topic+' · 🎬 '+style,null,true);
-planText='♪ TIKTOK ЖОСПАРЫ\nТақырып: '+topic+'\nМонтаж стилі: '+style+'\n';
-let previous='';
-for(let i=0;i<A.length;i++){
-cur=i;mark();show('Бір сәт...','Тақырып: '+topic);
-try{
-let ans=await aiAnswer(i,'TikTok тақырыбы: '+topic+'. Монтаж стилі: '+style+(previous?'. Алдыңғылардың айтқаны: '+previous:'')+'. Өз рөлің бойынша жалғастыр.');
-previous+=' '+A[i].name+': '+ans;
-planText+='\n'+A[i].role+' '+A[i].name+':\n'+ans+'\n';
-addHistory(A[i].name,ans,A[i].img);
-await speak(ans);
-}catch(e){show('Қате','AI жауап бермеді.')}}
-teamRunning=false;teamBtn.disabled=false;teamBtn.textContent='♪ TikTok жоспарын жасау';
-copyBtn.style.display='block';copyBtn.scrollIntoView({behavior:'smooth'});
-show('Жоспар дайын ✅','Төменнен көшіріп ал 📋');}
-async function copyPlan(){
-if(!planText)return;
-try{await navigator.clipboard.writeText(planText);copyBtn.textContent='✅ Көшірілді!';}
-catch(e){prompt('Жоспарды көшіріп ал:',planText)}
-setTimeout(()=>copyBtn.textContent='📋 TikTok жоспарын көшіру',2500);}
-function listen(cb){
-let R=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!R){alert('Бұл браузерде микрофонмен жазу жоқ, мәтінмен жаз.');return}
-let r=new R();r.lang='kk-KZ';show('Тыңдап тұрмын...','Сөйлей бер 🎤');
-r.onresult=e=>cb(e.results[0][0].transcript);
-r.onerror=()=>show('Естілмеді','Қайта бас.');
-r.start();}
-function mic(){listen(t=>{q.value=t;ask()})}
-function micTeam(){listen(t=>{q.value=t;askTeam()})}
-let stream=null;
-async function camera(auto){
-if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;cam.srcObject=null;return}
-try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});cam.srcObject=stream}
-catch(e){if(!auto)alert('Камераға рұқсат бер.')}}
-function endCall(){if(audio)audio.pause();speaking=false;mark();if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;cam.srcObject=null}show('Қоңырау аяқталды','Агентті басып қайта баста.')}
-renderStyles();mark();camera(true);
+{name:'Айсұлтан',role:'💡 Идея',img:'aisultan.jpg',ep:'/speak-boy'},
+{name:'Мөлдір',role:'✒️ Сценарий',img:'moldir.jpg',ep:'/speak'},
+{name:'Ержан',role:'🎤 Дауыс мәтіні',img:'erzhan.jpg',ep:'/speak-male'},
+{name:'СяоСяо',role:'🎬 Монтаж',img:'xiaoxiao.jpg',ep:'/speak'},
+{name:'Медина',role:'📣 Жариялау',img:'medina.jpg',ep:'/speak'}];
+let R={},audio=null;
+grid.innerHTML=A.map((a,i)=>`<button class="agent ${i==4?'wide':''}" id="ag${i}"><img src="${a.img}"><span class="shade"></span><span class="badge" id="bd${i}">● Сөйлеп жатыр</span><span class="info"><b>${a.name}</b><small>${a.role}</small></span></button>`).join('');
+async function ai(t){let r=await fetch(W+'/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})});let d=await r.json();return d.candidates[0].content.parts[0].text.replace(/\*\*/g,'').trim()}
+async function speak(i,t){try{if(audio)audio.pause();let r=await fetch(W+A[i].ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t.slice(0,190)})});if(!r.ok)return;audio=new Audio(URL.createObjectURL(await r.blob()));await new Promise(res=>{audio.onended=res;audio.play().catch(res)})}catch(e){}}
+function msg(i,t){feed.innerHTML+=`<div class="msg"><img src="${A[i].img}"><div><b>${A[i].name}</b><p>${t}</p></div></div>`;window.scrollTo(0,document.body.scrollHeight)}
+async function step(i,prompt,sayFirst){
+ document.querySelectorAll('.agent').forEach(e=>e.classList.remove('active'));
+ let el=document.getElementById('ag'+i);el.classList.add('active');document.getElementById('bd'+i).textContent='● Сөйлеп жатыр';
+ msg(i,sayFirst);await speak(i,sayFirst);
+ let out=await ai(prompt);msg(i,out);await speak(i,out.split('\n')[0]);
+ el.classList.remove('active');el.classList.add('done');document.getElementById('bd'+i).textContent='✅ Бітті';
+ return out}
+async function run(){
+ let topic=document.getElementById('topic').value.trim();if(!topic){alert('Тақырып жаз!');return}
+ go.disabled=true;feed.innerHTML='';final.style.display='none';after.style.display='none';
+ document.querySelectorAll('.agent').forEach(e=>e.classList.remove('done','active'));
+ try{
+ R.idea=await step(0,`Сен Айсұлтансың. Тақырып: ${topic}. Аудитория: ${aud.value}. TikTok видеоға 1 күшті идея ұсын, бірінші сөйлемі ілмек болсын. Қазақша, қысқа, 3 сөйлем.`,'Команда, тыңдаңдар! Мен идея таптым!');
+ R.script=await step(1,`Сен Мөлдірсің. Мына идеяны 30 секундтық TikTok сценарийге айналдыр, кадрларға бөл: ${R.idea}. Қазақша қысқа.`,'Айсұлтан, керемет! Енді мен сценарий жазамын.');
+ R.voice=await step(2,`Сен Ержансың. Мына сценарийден диктор оқитын таза мәтінді ғана жаз, 70 сөзден аспасын: ${R.script}`,'Сценарий дайын! Мен дауыс мәтінін дайындаймын.');
+ R.montage=await step(3,`Сен СяоСяосың. Мына сценарийге монтаж жоспарын жаз: кадр, субтитр, музыка. Қысқа тізім: ${R.script}`,'Мен монтаж жоспарын жасаймын!');
+ R.publish=await step(4,`Сен Мединасың. Мына видеоға TikTok атауы, сипаттама және 5 хэштег жаз: ${R.idea}`,'Ал мен атау мен хэштег дайындаймын!');
+ pack.textContent='🎤 ДИКТОР МӘТІНІ:\n'+R.voice+'\n\n🎬 МОНТАЖ:\n'+R.montage+'\n\n📱 ЖАРИЯЛАУ:\n'+R.publish;
+ final.style.display='block';window.scrollTo(0,document.body.scrollHeight);
+ await speak(4,'Ержан, контент дайын! Мақұлдайсың ба?');
+ }catch(e){msg(0,'Қате болды, қайталап көр.')}
+ go.disabled=false}
+function approve(){after.style.display='flex';speak(4,'Керемет! Енді TikTok-қа жүктей бер!')}
+function copyCap(){navigator.clipboard.writeText(R.publish);alert('Көшірілді! TikTok-та қойып жібер.')}
+function dl(){let b=new Blob([pack.textContent],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='ji-komanda-kontent.txt';a.click()}
 </script></body></html>
