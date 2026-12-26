@@ -1,0 +1,191 @@
+<!doctype html><html lang="kk"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Менің ЖИ командам</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#fff;font:15px system-ui;background:radial-gradient(600px 400px at 50% -50px,#1d3a8a,#05070d 60%)}
+.app{max-width:520px;margin:auto;padding:14px 12px 20px}
+header{display:flex;align-items:center;gap:12px}
+.logo{width:58px;height:58px;flex:0 0 58px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:radial-gradient(circle at 35% 30%,#7dd3fc,#2563eb 55%,#7c3aed);box-shadow:0 0 24px #2563eb}
+h1{font-size:25px;line-height:1.05;margin:0}
+h1 span{color:#60a5fa}
+.sub{color:#9fb0c7;font-size:13px;margin-top:3px}
+.sub i{color:#22c55e;font-style:normal}
+.timer{margin-left:auto;background:#0d1424;border:1px solid #263247;border-radius:99px;padding:8px 14px;font-weight:800;white-space:nowrap}
+.timer i{color:#ef4444;font-style:normal}
+.camTag{text-align:right;margin:10px 2px 6px;font-size:13px;color:#dbeafe}
+.camTag i{color:#22c55e;font-style:normal}
+.cam{position:relative;border-radius:22px;overflow:hidden;background:#111827;aspect-ratio:4/3;border:2px solid #2563eb;box-shadow:0 0 28px rgba(37,99,235,.45)}
+.cam video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.me{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.65);padding:7px 14px;border-radius:14px}
+.me b{display:block}.me small{color:#cbd5e1}
+.camBtns{position:absolute;right:12px;top:12px;display:flex;gap:8px}
+.camBtns button{width:42px;height:42px;border-radius:12px;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.agent{position:relative;border:2px solid #263247;border-radius:20px;overflow:hidden;padding:0;color:#fff;text-align:left;aspect-ratio:1.35;background:#0d1424;cursor:pointer;font-family:inherit}
+.agent img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.agent:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.78))}
+.agent .info{position:absolute;left:12px;bottom:10px;z-index:2}
+.agent b{display:block;font-size:18px;text-shadow:0 2px 8px #000}
+.agent small{color:#dbeafe}
+.agent .badge{position:absolute;right:8px;top:8px;z-index:2;background:rgba(0,0,0,.65);border-radius:99px;padding:4px 10px;font-size:12px;font-weight:700}
+.agent .badge i{color:#22c55e;font-style:normal}
+.agent.wide{grid-column:1/-1;width:72%;margin:auto;aspect-ratio:1.9}
+.agent.active{border-color:#22c55e;box-shadow:0 0 0 2px #22c55e,0 0 26px rgba(34,197,94,.8)}
+.agent.speaking{animation:pulse 1s infinite}
+.agent.speaking img{animation:zoom 1.6s ease-in-out infinite alternate}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 2px #22c55e,0 0 14px rgba(34,197,94,.6)}50%{box-shadow:0 0 0 3px #22c55e,0 0 34px rgba(34,197,94,1)}}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+.status{display:flex;gap:12px;align-items:center;margin:14px 0;background:#0d1b33;border:1px solid #2563eb;border-radius:18px;padding:12px;min-height:72px;line-height:1.4}
+.status img{width:52px;height:52px;flex:0 0 52px;border-radius:50%;object-fit:cover;border:2px solid #22c55e}
+.status .st{color:#22c55e;font-weight:800}
+.row{display:flex;gap:8px}
+.row input{flex:1;background:#0d1424;border:1px solid #263247;border-radius:14px;color:#fff;padding:14px;font-size:16px;min-width:0;font-family:inherit}
+.btn{border:0;border-radius:14px;padding:0 20px;background:linear-gradient(180deg,#3b82f6,#2563eb);color:#fff;font-weight:800;font-size:16px;font-family:inherit;cursor:pointer}
+.teamBtn{width:100%;margin-top:10px;border:0;border-radius:16px;padding:16px;background:linear-gradient(90deg,#2563eb,#7c3aed);color:#fff;font-weight:900;font-size:17px;font-family:inherit;cursor:pointer;box-shadow:0 8px 24px rgba(124,58,237,.45)}
+.teamBtn:disabled{opacity:.55}
+.bar{display:flex;justify-content:center;gap:22px;margin:18px 0 4px}
+.round{width:62px;height:62px;border-radius:50%;border:1px solid #263247;background:#0d1424;color:#fff;font-size:24px;cursor:pointer}
+.end{background:linear-gradient(180deg,#f87171,#dc2626);border:0;box-shadow:0 8px 24px rgba(239,68,68,.5)}
+</style></head><body><div class="app">
+
+<header>
+<div class="logo">💡</div>
+<div><h1>Менің ЖИ<br><span>командам</span></h1>
+<div class="sub">5 ЖИ көмекші бірге &nbsp;<i>●</i> онлайн</div></div>
+<div class="timer"><i>●</i> <span id="timer">00:00</span></div>
+</header>
+
+<div class="camTag"><i>●</i> Камера</div>
+<div class="cam">
+<video id="cam" autoplay playsinline muted></video>
+<div class="camBtns"><button onclick="camera()">📹</button><button onclick="mic()">🎤</button></div>
+<div class="me"><b>👤 Ержан</b><small>Сіз</small></div>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<div class="status" id="status"></div>
+
+<div class="row">
+<input id="q" placeholder="Хабарлама немесе тақырып жаз...">
+<button class="btn" onclick="ask()">Жіберу ➤</button>
+</div>
+<button class="teamBtn" id="teamBtn" onclick="askTeam()">🤖 Командамен талқылау</button>
+
+<div class="bar">
+<button class="round" onclick="mic()">🎤</button>
+<button class="round" onclick="camera()">📹</button>
+<button class="round end" onclick="endCall()">📞</button>
+</div>
+</div>
+
+<script>
+const W='https://3dauavirtualstudioai.fokuskadam.workers.dev';
+const A=[
+{name:'Айсұлтан',role:'💡 Идея генераторы',img:'aisultan.jpg',ep:'/speak-boy',hi:'Сәлем! Мен Айсұлтан! Тақырып айт, мен саған тамаша идея табамын!',sys:'Сен Айсұлтансың, идеяшы. Қазақша қысқа, көңілді жауап бер, 2-3 сөйлем. Видеоға арналған нақты идея ұсын.'},
+{name:'Мөлдір',role:'🖊️ Сценарий авторы',img:'moldir.jpg',ep:'/speak',hi:'Сәлем! Мен Мөлдір! Идеяны әдемі сценарийге айналдырамын!',sys:'Сен Мөлдірсің, сценарист. Қазақша қысқа жауап бер, 2-3 сөйлем. Идеяны қысқа сценарийге айналдыр.'},
+{name:'Ержан',role:'🎤 Презентер',img:'erzhan.jpg',ep:'/speak-male',hi:'Сәлем! Мен Ержан! Камера алдында сөйлеймін!',sys:'Сен Ержансың, жүргізуші. Қазақша қысқа, сенімді жауап бер. Камера алдында айтатын мәтін ұсын.'},
+{name:'XIAOXIAO',role:'🎬 Бейне продюсер',img:'xiaoxiao.jpg',ep:'/speak',hi:'Сәлем! Мен Сяо Сяо! Видеоңды керемет қылып монтаждаймын!',sys:'Сен СяоСяосың, монтажшы. Қазақша қысқа жауап бер. Монтаж бойынша кеңес бер.'},
+{name:'Медина',role:'📣 Паблишер',img:'medina.jpg',ep:'/speak',hi:'Сәлем! Мен Медина! Видеоңды ТикТокқа және Инстаграмға саламын!',sys:'Сен Мединасың, жариялаушы. Қазақша қысқа жауап бер. Қайда, қашан салу керегін айт.'}];
+
+let cur=0,audio=null,sec=0,speaking=false,teamRunning=false;
+setInterval(()=>{sec++;timer.textContent=String(sec/60|0).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')},1000);
+
+grid.innerHTML=A.map((a,i)=>`
+<button class="agent ${i==4?'wide':''}" onclick="pick(${i})">
+<img src="${a.img}" onerror="this.style.display='none'">
+<span class="badge" id="badge${i}"><i>●</i> дайын</span>
+<span class="info"><b>${a.name}</b><small>${a.role}</small></span>
+</button>`).join('');
+
+function mark(){
+document.querySelectorAll('.agent').forEach((e,i)=>{
+e.classList.toggle('active',i==cur);
+e.classList.toggle('speaking',i==cur&&speaking);
+document.getElementById('badge'+i).innerHTML=
+(i==cur&&speaking)?'<i>●</i> Сөйлеп жатыр':'<i>●</i> дайын';
+});}
+
+function showStatus(state,text){
+status.innerHTML=`<img src="${A[cur].img}" onerror="this.style.display='none'">
+<div><b>${A[cur].name}</b> · <span class="st">${state}</span><br>${text}</div>`;}
+
+function speak(t){
+return new Promise(async resolve=>{
+speaking=true;mark();showStatus('Сөйлеп жатыр 🔊',t);
+try{
+if(audio)audio.pause();
+let r=await fetch(W+A[cur].ep,{method:'POST',headers:{'Content-Type':'application/json'},
+body:JSON.stringify({text:t.slice(0,190)})});
+if(!r.ok)throw 0;
+audio=new Audio(URL.createObjectURL(await r.blob()));
+audio.onended=()=>{speaking=false;mark();showStatus('Тыңдап тұрмын',t);resolve()};
+audio.onerror=()=>{speaking=false;mark();resolve()};
+await audio.play();
+}catch(e){speaking=false;mark();showStatus('Дауыс шықпады',t);resolve()}
+});}
+
+function pick(i){if(teamRunning)return;cur=i;mark();speak(A[i].hi)}
+
+async function aiAnswer(i,prompt){
+let r=await fetch(W+'/',{method:'POST',headers:{'Content-Type':'application/json'},
+body:JSON.stringify({text:A[i].sys+' '+prompt})});
+let d=await r.json();
+return d.candidates[0].content.parts[0].text.replace(/\*\*/g,'').trim();
+}
+
+async function ask(){
+let t=q.value.trim();if(!t||teamRunning)return;q.value='';
+showStatus('Бір сәт...',t);
+try{speak(await aiAnswer(cur,'Сұрақ: '+t))}
+catch(e){showStatus('Қате','AI жауап бермеді, қайталап көр.')}
+}
+q.onkeydown=e=>{if(e.key=='Enter')ask()};
+
+async function askTeam(){
+let topic=q.value.trim();
+if(!topic){alert('Алдымен тақырып жаз. Мысалы: Құлжа кафесі туралы видео');q.focus();return}
+if(teamRunning)return;
+teamRunning=true;teamBtn.disabled=true;teamBtn.textContent='🤖 Команда талқылап жатыр...';
+q.value='';
+let previous='';
+for(let i=0;i<A.length;i++){
+cur=i;mark();showStatus('Бір сәт...','Тақырып: '+topic);
+try{
+let ans=await aiAnswer(i,'Тақырып: '+topic+(previous?'. Алдыңғылардың айтқаны: '+previous:'')+'. Өз рөлің бойынша жалғастыр.');
+previous+=' '+A[i].name+': '+ans;
+await speak(ans);
+}catch(e){showStatus('Қате','AI жауап бермеді.')}
+}
+teamRunning=false;teamBtn.disabled=false;teamBtn.textContent='🤖 Командамен талқылау';
+showStatus('Талқылау аяқталды ✅','Тақырып: '+topic);
+}
+
+function mic(){
+let R=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!R){alert('Бұл браузерде микрофонмен жазу жоқ, мәтінмен жаз.');return}
+let r=new R();r.lang='kk-KZ';showStatus('Тыңдап тұрмын...','Сөйлей бер 🎤');
+r.onresult=e=>{q.value=e.results[0][0].transcript;ask()};
+r.onerror=()=>showStatus('Естілмеді','Қайта бас.');
+r.start()}
+
+let stream=null;
+async function camera(auto){
+if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;cam.srcObject=null;return}
+try{
+stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
+cam.srcObject=stream;
+}catch(e){if(!auto)alert('Камераға рұқсат бер.')}
+}
+
+function endCall(){
+if(audio)audio.pause();speaking=false;mark();
+if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;cam.srcObject=null}
+showStatus('Қоңырау аяқталды','Агентті басып қайта баста.');
+}
+
+mark();
+showStatus('Команда дайын','Агентті бас немесе тақырып жазып, командамен талқыла.');
+camera(true);
+</script></body></html>
