@@ -2,15 +2,34 @@
 <style>*{box-sizing:border-box}body{margin:0;background:radial-gradient(600px 400px at 80% 0,#123,#05070d);color:#fff;font:15px system-ui}.app{max-width:520px;margin:auto;padding:14px}
 header{display:flex;align-items:center;gap:10px}.logo{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7dd3fc,#1d4ed8);display:grid;place-items:center;font-size:24px}
 h1{font-size:20px;margin:0}h1 span{color:#60a5fa}.sub{color:#9fb0c7;font-size:12px}
-/* 🎭 Сахна: бір агент жалғыз, үлкен */
 .stage{position:relative;margin-top:14px;border-radius:24px;overflow:hidden;
 border:3px solid #263247;background:#0d1424;aspect-ratio:4/4.4}
 .stage.speaking{border-color:#22c55e;box-shadow:0 0 28px #22c55e88}
-.stage img.main{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
-.stage.speaking img.main{animation:zoom 2.2s ease-in-out infinite alternate}
-@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+.stage img.main{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transform-origin:50% 30%}
+.stage:not(.speaking) img.main{animation:breathe 3.4s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.025) translateY(-6px)}}
+.stage.speaking img.main{animation:talk .52s ease-in-out infinite}
+@keyframes talk{
+0%{transform:scale(1.04) translateY(0) rotate(0deg)}
+25%{transform:scale(1.055) translateY(-9px) rotate(-1.1deg)}
+50%{transform:scale(1.04) translateY(2px) rotate(.7deg)}
+75%{transform:scale(1.06) translateY(-7px) rotate(1.1deg)}
+100%{transform:scale(1.04) translateY(0) rotate(0deg)}}
 .stage.pop img.main{animation:pop .55s ease}
 @keyframes pop{0%{transform:scale(1.14);opacity:.3}100%{transform:scale(1);opacity:1}}
+.ring{position:absolute;left:50%;top:38%;width:62%;aspect-ratio:1;border:3px solid #22c55e;
+border-radius:50%;transform:translate(-50%,-50%);opacity:0;pointer-events:none;z-index:1}
+.stage.speaking .ring{animation:ringPulse 1.5s ease-out infinite}
+.stage.speaking .ring.r2{animation-delay:.75s}
+@keyframes ringPulse{0%{transform:translate(-50%,-50%) scale(.72);opacity:.85}
+100%{transform:translate(-50%,-50%) scale(1.18);opacity:0}}
+.eq{position:absolute;right:16px;bottom:18px;z-index:3;display:none;align-items:flex-end;gap:4px;height:38px}
+.stage.speaking .eq{display:flex}
+.eq i{width:6px;border-radius:99px;background:linear-gradient(180deg,#86efac,#16a34a);animation:eqBounce .5s ease-in-out infinite}
+.eq i:nth-child(1){height:40%;animation-delay:0s}.eq i:nth-child(2){height:85%;animation-delay:.1s}
+.eq i:nth-child(3){height:60%;animation-delay:.2s}.eq i:nth-child(4){height:100%;animation-delay:.05s}
+.eq i:nth-child(5){height:50%;animation-delay:.15s}
+@keyframes eqBounce{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
 .stage .shade{position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(transparent,#000e)}
 .stage .info{position:absolute;left:18px;bottom:16px;z-index:2}
 .stage .info b{display:block;font-size:34px;text-shadow:0 3px 12px #000}
@@ -19,18 +38,13 @@ border:3px solid #263247;background:#0d1424;aspect-ratio:4/4.4}
 border-radius:99px;padding:8px 16px;font-size:14px;font-weight:800}
 .stage.speaking .badge{color:#4ade80}
 .dots{display:flex;justify-content:center;gap:12px;margin-top:12px}
-.dot{position:relative;width:56px;height:56px;border-radius:50%;padding:0;border:3px solid #263247;
-background:none;overflow:visible;cursor:pointer}
+.dot{position:relative;width:56px;height:56px;border-radius:50%;padding:0;border:3px solid #263247;background:none;cursor:pointer}
 .dot img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:top;display:block}
 .dot.on{border-color:#22c55e;box-shadow:0 0 16px #22c55e;transform:scale(1.14)}
 .dot.done{border-color:#2563eb}
 .dot .tick{position:absolute;right:-4px;top:-4px;width:22px;height:22px;border-radius:50%;
 background:#2563eb;color:#fff;font-size:13px;display:none;place-items:center;font-weight:900}
 .dot.done .tick{display:grid}
-.box{margin-top:14px;background:#0b1b33;border:1px solid #1d4ed8;border-radius:18px;padding:13px}
-.box input,.box select{width:100%;background:#0d1424;border:1px solid #263247;border-radius:12px;color:#fff;padding:12px;margin-top:8px;font-size:16px}
-.big{width:100%;margin-top:10px;border:0;border-radius:14px;padding:15px;background:linear-gradient(90deg,#2563eb,#22c55e);color:#fff;font-weight:900;font-size:16px}
-.big:disabled{opacity:.5}
 .ticker{position:relative;margin-top:14px;height:66px;border-radius:99px;overflow:hidden;
 background:linear-gradient(90deg,#0d2b1a,#0b1b33 30%,#2a0a2e);
 border:2px solid #22c55e;box-shadow:0 0 18px #22c55e55}
@@ -50,6 +64,19 @@ padding-left:70px;white-space:nowrap;will-change:transform}
 border:1px solid #ffffff2a;border-radius:99px;padding:7px 16px 7px 7px;font-size:15px}
 .tmsg img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:top}
 .tmsg b{color:#7dd3fc}.tmsg.err b{color:#f87171}
+.box{margin-top:14px;background:#0b1b33;border:1px solid #1d4ed8;border-radius:18px;padding:13px}
+.boxHead{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;
+color:#fff;font:inherit;font-weight:900;font-size:17px;padding:2px;cursor:pointer;text-align:left}
+.boxHead .topicNow{flex:1;min-width:0;color:#7dd3fc;font-size:14px;font-weight:700;
+white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.boxHead .arrow{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;
+background:linear-gradient(180deg,#3b82f6,#2563eb);font-size:18px;transition:.3s}
+.box.closed .arrow{transform:rotate(180deg)}
+.boxBody{overflow:hidden;max-height:340px;transition:max-height .35s ease,opacity .3s;opacity:1}
+.box.closed .boxBody{max-height:0;opacity:0}
+.box input,.box select{width:100%;background:#0d1424;border:1px solid #263247;border-radius:12px;color:#fff;padding:12px;margin-top:8px;font-size:16px}
+.big{width:100%;margin-top:10px;border:0;border-radius:14px;padding:15px;background:linear-gradient(90deg,#2563eb,#22c55e);color:#fff;font-weight:900;font-size:16px}
+.big:disabled{opacity:.5}
 .final{display:none;margin-top:14px;background:#0c2418;border:1px solid #22c55e;border-radius:18px;padding:14px}
 .final h2{margin:0 0 8px;font-size:17px}.final pre{white-space:pre-wrap;color:#dbeafe;font:14px system-ui;line-height:1.5}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
@@ -71,9 +98,11 @@ border:1px solid #ffffff2a;border-radius:99px;padding:7px 16px 7px 7px;font-size
 
 <div class="stage" id="stage">
 <img class="main" id="stageImg" src="aisultan.jpg">
+<span class="ring"></span><span class="ring r2"></span>
 <span class="shade"></span>
 <span class="badge" id="stageBadge">● Дайын</span>
 <span class="info"><b id="stageName">Айсұлтан</b><small id="stageRole">💡 Идея</small></span>
+<span class="eq"><i></i><i></i><i></i><i></i><i></i></span>
 </div>
 <div class="dots" id="dots"></div>
 
@@ -82,10 +111,18 @@ border:1px solid #ffffff2a;border-radius:99px;padding:7px 16px 7px 7px;font-size
 <div class="track" id="track"></div>
 </div>
 
-<div class="box"><b>🎯 Видео тақырыбы</b>
-<input id="topic" placeholder="Мысалы: үйде ақша үнемдеудің 3 жолы">
+<div class="box" id="topicBox">
+<button class="boxHead" onclick="toggleTopic()">
+<span>🎯 Видео тақырыбы</span>
+<span class="topicNow" id="topicNow"></span>
+<span class="arrow">▲</span>
+</button>
+<div class="boxBody">
+<input id="topic" placeholder="Мысалы: үйде ақша үнемдеудің 3 жолы" oninput="topicNow.textContent=this.value">
 <select id="aud"><option>Барлық адамға</option><option>Жастарға</option><option>Аналарға</option><option>Кәсіпкерлерге</option></select>
-<button class="big" id="go" onclick="run()">🚀 Команда, өздерің жасаңдар!</button></div>
+<button class="big" id="go" onclick="run()">🚀 Команда, өздерің жасаңдар!</button>
+</div>
+</div>
 
 <div class="final" id="final"><h2>✅ Дайын контент! Мақұлдайсың ба?</h2><pre id="pack"></pre>
 <div class="row"><button class="btn green" onclick="approve()">✅ Мақұлдаймын</button><button class="btn red" onclick="run()">🔄 Қайта жаса</button></div>
@@ -121,8 +158,9 @@ let R={},audio=null,videoBlob=null,videoUrl=null,videoExt='mp4',TOPIC='',faceImg
 dots.innerHTML=A.map((a,i)=>`<button class="dot" id="dot${i}" onclick="showStage(${i})"><img src="${a.img}"><span class="tick">✓</span></button>`).join('');
 (function(){let im=new Image();im.onload=()=>faceImg=im;im.src='erzhan.jpg';})();
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
-
-/* 🎭 Сахнаға бір агент шығады */
+function toggleTopic(force){
+ if(typeof force==='boolean')topicBox.classList.toggle('closed',force);
+ else topicBox.classList.toggle('closed');}
 function showStage(i,speaking){
  curStage=i;
  stageImg.src=A[i].img;stageName.textContent=A[i].name;stageRole.textContent=A[i].role;
@@ -214,6 +252,7 @@ async function step(i,prompt,sayFirst){
  return out}
 async function run(){
  TOPIC=document.getElementById('topic').value.trim();if(!TOPIC){alert('Тақырып жаз!');return}
+ toggleTopic(true); /* 🎯 тақырып жиналады, сахнаға орын босатылады */
  go.disabled=true;final.style.display='none';after.style.display='none';
  dlRow.style.display='none';preview.style.display='none';cv.style.display='none';
  A.forEach((a,j)=>document.getElementById('dot'+j).classList.remove('done'));
