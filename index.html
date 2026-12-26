@@ -30,7 +30,6 @@ border-radius:50%;transform:translate(-50%,-50%);opacity:0;pointer-events:none;z
 .stage .badge{position:absolute;right:14px;top:14px;z-index:3;background:#000c;
 border-radius:99px;padding:8px 16px;font-size:14px;font-weight:800}
 .stage.speaking .badge{color:#4ade80}
-/* 👥 Агенттер жоғарыда, сахнаның ішінде */
 .dots{position:absolute;left:12px;top:12px;z-index:3;display:flex;gap:7px;
 background:#00000066;border:1px solid #ffffff33;border-radius:99px;padding:6px}
 .dot{position:relative;width:42px;height:42px;border-radius:50%;padding:0;border:3px solid #ffffff55;background:none;cursor:pointer}
@@ -67,10 +66,17 @@ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .boxHead .arrow{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;
 background:linear-gradient(180deg,#3b82f6,#2563eb);font-size:18px;transition:.3s}
 .box.closed .arrow{transform:rotate(180deg)}
-.boxBody{overflow:hidden;max-height:340px;transition:max-height .35s ease,opacity .3s;opacity:1}
+.boxBody{overflow:hidden;max-height:420px;transition:max-height .35s ease,opacity .3s;opacity:1}
 .box.closed .boxBody{max-height:0;opacity:0}
-.box input,.box select{width:100%;background:#0d1424;border:1px solid #263247;border-radius:12px;color:#fff;padding:12px;margin-top:8px;font-size:16px}
-.big{width:100%;margin-top:10px;border:0;border-radius:14px;padding:15px;background:linear-gradient(90deg,#2563eb,#22c55e);color:#fff;font-weight:900;font-size:16px}
+.topicRow{display:flex;gap:8px;margin-top:8px}
+.topicRow input{flex:1;min-width:0;background:#0d1424;border:1px solid #263247;border-radius:12px;color:#fff;padding:12px;font-size:16px}
+.mic{flex:0 0 54px;border:0;border-radius:12px;background:linear-gradient(180deg,#f43f5e,#be123c);color:#fff;font-size:24px;cursor:pointer}
+.mic.listening{animation:micPulse .8s ease-in-out infinite}
+@keyframes micPulse{0%,100%{box-shadow:0 0 0 0 #f43f5e88}50%{box-shadow:0 0 0 12px #f43f5e00}}
+.audChip{display:none;margin-top:10px;background:#052e16;border:1px solid #22c55e;
+border-radius:99px;padding:9px 14px;font-weight:800;font-size:14px;color:#86efac}
+.big{width:100%;margin-top:10px;border:0;border-radius:14px;padding:15px;background:linear-gradient(90deg,#2563eb,#22c55e);color:#fff;font-weight:900;font-size:16px;cursor:pointer}
+.big.fire{background:linear-gradient(90deg,#f97316,#fe2c55)}
 .big:disabled{opacity:.5}
 .final{display:none;margin-top:14px;background:#0c2418;border:1px solid #22c55e;border-radius:18px;padding:14px}
 .final h2{margin:0 0 8px;font-size:17px}.final pre{white-space:pre-wrap;color:#dbeafe;font:14px system-ui;line-height:1.5}
@@ -82,6 +88,9 @@ background:linear-gradient(180deg,#3b82f6,#2563eb);font-size:18px;transition:.3s
 #preview{width:100%;max-width:280px;aspect-ratio:9/16;background:#000;border-radius:16px;display:none;margin:12px auto}
 .prog{height:14px;background:#1a1e26;border-radius:99px;overflow:hidden;margin-top:10px;display:none}
 .prog i{display:block;height:100%;width:0;background:#fe2c55}
+.qItem{margin-top:12px;background:#0d1424;border:1px solid #263247;border-radius:16px;padding:12px}
+.qItem b{display:block;margin-bottom:8px}
+.qItem video{width:100%;max-width:240px;aspect-ratio:9/16;background:#000;border-radius:14px;display:block;margin:auto}
 </style></head><body><div class="app">
 <header><div class="logo">💡</div><div><h1>ЖИ <span>команда</span></h1><div class="sub">Өздері сөйлесіп, контент пен видео жасайды</div></div></header>
 
@@ -95,10 +104,7 @@ background:linear-gradient(180deg,#3b82f6,#2563eb);font-size:18px;transition:.3s
 <span class="eq"><i></i><i></i><i></i><i></i><i></i></span>
 </div>
 
-<div class="ticker" id="ticker">
-<div class="sticker">💬</div>
-<div class="track" id="track"></div>
-</div>
+<div class="ticker"><div class="sticker">💬</div><div class="track" id="track"></div></div>
 
 <div class="box" id="topicBox">
 <button class="boxHead" onclick="toggleTopic()">
@@ -107,9 +113,13 @@ background:linear-gradient(180deg,#3b82f6,#2563eb);font-size:18px;transition:.3s
 <span class="arrow">▲</span>
 </button>
 <div class="boxBody">
-<input id="topic" placeholder="Мысалы: үйде ақша үнемдеудің 3 жолы" oninput="topicNow.textContent=this.value">
-<select id="aud"><option>Барлық адамға</option><option>Жастарға</option><option>Аналарға</option><option>Кәсіпкерлерге</option></select>
+<div class="topicRow">
+<input id="topic" placeholder="Бос қалдырсаң, өзіміз табамыз 💡" oninput="topicNow.textContent=this.value;showAudience()">
+<button class="mic" id="micBtn" onclick="listenTopic()" title="Айтып жазу">🎤</button>
+</div>
+<div class="audChip" id="audChip"></div>
 <button class="big" id="go" onclick="run()">🚀 Команда, өздерің жасаңдар!</button>
+<button class="big fire" id="go3" onclick="run3()">🔥 Бүгінгі 3 видеоны жасаңдар!</button>
 </div>
 </div>
 
@@ -127,7 +137,8 @@ background:linear-gradient(180deg,#3b82f6,#2563eb);font-size:18px;transition:.3s
 <button class="btn" onclick="copyCap()">📋 Атау+сипаттама көшіру</button>
 <button class="btn" onclick="dl()">⬇️ Сценарий жүктеу</button></div>
 </div>
-<p style="color:#9fb0c7;font-size:12px">Видео осы жерде жасалады. Дизайн мен музыканы СяоСяо өзі ойластырады. TikTok автоматты салуға рұқсат бермейді, сондықтан жүктеп алып, соңғы батырманы өзің басасың.</p></div>
+<div id="queue"></div>
+<p style="color:#9fb0c7;font-size:12px">Дизайн мен музыканы СяоСяо өзі ойластырады. TikTok автоматты салуға рұқсат бермейді, сондықтан жүктеп алып, соңғы батырманы өзің басасың.</p></div>
 </div><script>
 const W='https://3dauavirtualstudioai.fokuskadam.workers.dev';
 const A=[
@@ -136,7 +147,7 @@ const A=[
 {name:'Ержан',role:'🎤 Дауыс мәтіні',img:'erzhan.jpg',ep:'/speak-male'},
 {name:'СяоСяо',role:'🎬 Монтаж',img:'xiaoxiao.jpg',ep:'/speak'},
 {name:'Медина',role:'📣 Жариялау',img:'medina.jpg',ep:'/speak'}];
-let R={},audio=null,videoBlob=null,videoUrl=null,videoExt='mp4',TOPIC='',curStage=0;
+let R={},audio=null,videoBlob=null,videoUrl=null,videoExt='mp4',TOPIC='',AUD='Барлық адамға',curStage=0;
 dots.innerHTML=A.map((a,i)=>`<button class="dot" id="dot${i}" onclick="showStage(${i})"><img src="${a.img}"><span class="tick">✓</span></button>`).join('');
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function toggleTopic(force){
@@ -150,6 +161,41 @@ function showStage(i,speaking){
  stageBadge.textContent=speaking?'● Сөйлеп жатыр':'● Дайын';
  A.forEach((a,j)=>document.getElementById('dot'+j).classList.toggle('on',j===i));}
 showStage(0,false);
+
+/* 🤖 1. Аудиторияны өзі табады */
+function detectAudience(t){
+ t=(' '+t.toLowerCase()+' ');
+ const rules=[
+  [/ана|бала|үйде|үй шаруа|тамақ|рецепт|үнемде|отбасы|келін/,'👩 Аналарға'],
+  [/кәсіп|бизнес|сату|сауда|клиент|бот|чат|дүкен|маркетинг|ақша табу|табыс|жарнама/,'💼 Кәсіпкерлерге'],
+  [/ойын|жас|мектеп|студент|телефон|тикток|тренд|спорт|футбол/,'🧑 Жастарға'],
+  [/денсаулық|ауру|дәрі|ем|жаттығу|салмақ|ұйқы/,'❤️ Денсаулыққа мән беретіндерге'],
+  [/көлік|машина|жүргізу|жол/,'🚗 Жүргізушілерге'],
+  [/ауыл|мал|егін|жер/,'🌾 Ауыл адамдарына']];
+ for(const [re,name] of rules)if(re.test(t))return name;
+ return '🌍 Барлық адамға';}
+function showAudience(){
+ let t=document.getElementById('topic').value.trim();
+ if(!t){audChip.style.display='none';return;}
+ AUD=detectAudience(t);
+ audChip.textContent='🎯 Аудитория: '+AUD+' — Айсұлтан шешті';
+ audChip.style.display='block';}
+
+/* 🎤 4. Дауыспен айту */
+function listenTopic(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){alert('Бұл браузерде микрофонмен жазу жоқ. Chrome-мен ашып көр.');return;}
+ let rec=new SR();rec.lang='kk-KZ';rec.interimResults=true;
+ micBtn.classList.add('listening');micBtn.textContent='🔴';
+ msg(0,'Тыңдап тұрмын, тақырыпты айт 🎤');
+ rec.onresult=e=>{
+  let text=[...e.results].map(r=>r[0].transcript).join('');
+  document.getElementById('topic').value=text;
+  topicNow.textContent=text;showAudience();};
+ rec.onend=()=>{micBtn.classList.remove('listening');micBtn.textContent='🎤';};
+ rec.onerror=()=>{micBtn.classList.remove('listening');micBtn.textContent='🎤';
+  alert('Дауыс естілмеді, қайта басып көр.');};
+ rec.start();}
 
 const KB=['','бір','екі','үш','төрт','бес','алты','жеті','сегіз','тоғыз'],
 KT=['','он','жиырма','отыз','қырық','елу','алпыс','жетпіс','сексен','тоқсан'];
@@ -184,6 +230,9 @@ function kkText(t){
  .replace(/\s*%/g,' пайыз')
  .replace(/(^|\s)тг(?![а-яәіңғүұқөһ])/gi,'$1теңге')
  .replace(/(^|\s)сек(?![а-яәіңғүұқөһ])/gi,'$1секунд');}
+function cleanDisplay(t){
+ return String(t||'').replace(/\bбод\b/gi,'бот')
+ .replace(/Уатсап/g,'WhatsApp').replace(/ТикТок/g,'TikTok');}
 
 async function ai(t){
  let r=await fetch(W+'/',{method:'POST',headers:{'Content-Type':'application/json'},
@@ -196,6 +245,10 @@ async function ai(t){
  if(d&&d.reply)return String(d.reply).trim();
  if(r.status===429)throw new Error('AI лимиті бітті');
  throw new Error('код '+r.status);}
+const AUTO_TOPICS=[
+ 'үйде ақша үнемдеудің оңай жолы','WhatsApp чат ботпен клиент көбейту',
+ 'телефонмен әдемі видео түсіру құпиясы','таңертең сергек оянудың жолы',
+ 'TikTok-та қаралым көбейтудің үш қателігі','үйде дәмді тамақты тез жасау'];
 function fallback(i){
  const t=TOPIC;
  return [
@@ -253,36 +306,101 @@ function msg(i,t,err){
  void track.offsetWidth;
  track.style.animationDuration=Math.max(7,Math.min(26,clean.length/7))+'s';
  track.classList.add('run');}
-msg(0,'Команда дайын! Тақырып жаз да, батырманы бас 🚀');
+msg(0,'Команда дайын! Батырманы бас, қалғанын өзіміз істейміз 🚀');
 
-async function step(i,prompt,sayFirst){
+async function step(i,prompt,sayFirst,quiet){
  showStage(i,true);
- stage.scrollIntoView({behavior:'smooth',block:'start'});
- msg(i,sayFirst);await speak(i,sayFirst);
+ if(!quiet)stage.scrollIntoView({behavior:'smooth',block:'start'});
+ msg(i,sayFirst);
+ if(!quiet)await speak(i,sayFirst);
  let out;
  try{out=await ai(prompt)}
  catch(e){msg(i,'⚠️ '+e.message+'. Үлгімен жалғастырамын!',true);
-  await new Promise(r=>setTimeout(r,2500));out=fallback(i);}
- msg(i,out);await speak(i,out.split('\n')[0]);
+  await new Promise(r=>setTimeout(r,1500));out=fallback(i);}
+ msg(i,out);
+ if(!quiet)await speak(i,out.split('\n')[0]);
  document.getElementById('dot'+i).classList.add('done');
  stage.classList.remove('speaking');stageBadge.textContent='✅ Бітті';
  return out}
-async function run(){
- TOPIC=document.getElementById('topic').value.trim();if(!TOPIC){alert('Тақырып жаз!');return}
- toggleTopic(true);
- go.disabled=true;final.style.display='none';after.style.display='none';
- dlRow.style.display='none';preview.style.display='none';cv.style.display='none';
+
+/* 💡 2. Тақырып бос болса өзі табады */
+async function ensureTopic(){
+ TOPIC=document.getElementById('topic').value.trim();
+ if(!TOPIC){
+  showStage(0,true);msg(0,'Тақырып жоқ па? Өзім ойлап табамын! 💡');
+  await speak(0,'Тақырып жоқ па? Өзім ойлап табамын!');
+  try{
+   let t=await ai('TikTok-қа бүгін өтімді болатын бір тақырып ұсын. Тек тақырыпты ғана жаз, бір жол, тырнақшасыз.');
+   TOPIC=t.split('\n')[0].replace(/^[-•\d.\s]+/,'').slice(0,80);
+  }catch(e){TOPIC=AUTO_TOPICS[Math.floor(Math.random()*AUTO_TOPICS.length)];}
+  document.getElementById('topic').value=TOPIC;
+  topicNow.textContent=TOPIC;}
+ AUD=detectAudience(TOPIC);showAudience();
+ return TOPIC;}
+async function makeContent(quiet){
  A.forEach((a,j)=>document.getElementById('dot'+j).classList.remove('done'));
- R.idea=await step(0,`Сен Айсұлтансың. Тақырып: ${TOPIC}. Аудитория: ${aud.value}. TikTok видеоға 1 күшті идея ұсын, бірінші сөйлемі ілмек болсын. Қазақша, қысқа, 3 сөйлем.`,'Команда, тыңдаңдар! Мен идея таптым!');
- R.script=await step(1,`Сен Мөлдірсің. Мына идеяны 30 секундтық TikTok сценарийге айналдыр, кадрларға бөл: ${R.idea}. Қазақша қысқа.`,'Айсұлтан, керемет! Енді мен сценарий жазамын.');
- R.voice=await step(2,`Сен Ержансың. Мына сценарийден диктор оқитын таза мәтінді ғана жаз, 70 сөзден аспасын, тақырыпсыз: ${R.script}`,'Сценарий дайын! Мен дауыс мәтінін дайындаймын.');
- R.montage=await step(3,`Сен СяоСяосың. Мына сценарийге монтаж жоспарын жаз: кадр, субтитр, музыка. Қысқа тізім: ${R.script}`,'Мен монтаж жоспарын жасаймын!');
- R.publish=await step(4,`Сен Мединасың. Мына видеоға TikTok атауы, сипаттама және 5 хэштег жаз: ${R.idea}`,'Ал мен атау мен хэштег дайындаймын!');
- pack.textContent='🎤 ДИКТОР МӘТІНІ:\n'+R.voice+'\n\n🎬 МОНТАЖ:\n'+R.montage+'\n\n📱 ЖАРИЯЛАУ:\n'+R.publish;
+ let r={};
+ r.idea=await step(0,`Сен Айсұлтансың. Тақырып: ${TOPIC}. Аудитория: ${AUD}. TikTok видеоға 1 күшті идея ұсын, бірінші сөйлемі ілмек болсын. Қазақша, қысқа, 3 сөйлем.`,'Команда, тыңдаңдар! Аудитория: '+AUD+'. Мен идея таптым!',quiet);
+ r.script=await step(1,`Сен Мөлдірсің. Мына идеяны 30 секундтық TikTok сценарийге айналдыр, кадрларға бөл: ${r.idea}. Қазақша қысқа.`,'Айсұлтан, керемет! Енді мен сценарий жазамын.',quiet);
+ r.voice=await step(2,`Сен Ержансың. Мына сценарийден диктор оқитын таза мәтінді ғана жаз, 70 сөзден аспасын, тақырыпсыз: ${r.script}`,'Сценарий дайын! Мен дауыс мәтінін дайындаймын.',quiet);
+ r.montage=await step(3,`Сен СяоСяосың. Мына сценарийге монтаж жоспарын жаз: кадр, субтитр, музыка. Қысқа тізім: ${r.script}`,'Мен монтаж жоспарын жасаймын!',quiet);
+ r.publish=await step(4,`Сен Мединасың. Мына видеоға TikTok атауы, сипаттама және 5 хэштег жаз: ${r.idea}`,'Ал мен атау мен хэштег дайындаймын!',quiet);
+ return r;}
+async function run(){
+ go.disabled=true;go3.disabled=true;
+ toggleTopic(true);
+ final.style.display='none';after.style.display='none';queue.innerHTML='';
+ dlRow.style.display='none';preview.style.display='none';cv.style.display='none';
+ await ensureTopic();
+ R=await makeContent(false);
+ pack.textContent='🎯 ТАҚЫРЫП: '+TOPIC+'\n🎯 АУДИТОРИЯ: '+AUD+
+  '\n\n🎤 ДИКТОР МӘТІНІ:\n'+cleanDisplay(R.voice)+
+  '\n\n🎬 МОНТАЖ:\n'+R.montage+'\n\n📱 ЖАРИЯЛАУ:\n'+R.publish;
  final.style.display='block';final.scrollIntoView({behavior:'smooth'});
  msg(4,'Контент дайын! Мақұлдайсың ба? ✅');
  await speak(4,'Ержан, контент дайын! Мақұлдайсың ба?');
- go.disabled=false}
+ go.disabled=false;go3.disabled=false;}
+
+/* 🔥 3. Бүгінгі 3 видео */
+async function run3(){
+ go.disabled=true;go3.disabled=true;
+ toggleTopic(true);
+ final.style.display='block';after.style.display='none';queue.innerHTML='';
+ preview.style.display='none';cv.style.display='block';
+ showStage(0,true);
+ msg(0,'Бүгінгі үш видеоның тақырыбын ойластырамын! 🔥');
+ await speak(0,'Бүгінгі үш видеоның тақырыбын ойластырамын!');
+ let topics=[];
+ try{
+  let t=await ai('TikTok-қа бүгін өтімді болатын 3 тақырып ұсын. Әрқайсысы бөлек жолда, нөмірсіз, тырнақшасыз.');
+  topics=t.split('\n').map(s=>s.replace(/^[-•\d.\s]+/,'').trim()).filter(Boolean).slice(0,3);
+ }catch(e){}
+ while(topics.length<3)
+  topics.push(AUTO_TOPICS[Math.floor(Math.random()*AUTO_TOPICS.length)]);
+ pack.textContent='🔥 БҮГІНГІ 3 ТАҚЫРЫП:\n'+topics.map((t,i)=>(i+1)+'. '+t).join('\n');
+ final.scrollIntoView({behavior:'smooth'});
+ for(let n=0;n<topics.length;n++){
+  TOPIC=topics[n];AUD=detectAudience(TOPIC);
+  document.getElementById('topic').value=TOPIC;topicNow.textContent=TOPIC;showAudience();
+  msg(3,(n+1)+'-видео: '+TOPIC+' 🎬');
+  let content=await makeContent(true);
+  let item=document.createElement('div');item.className='qItem';
+  item.innerHTML='<b>'+(n+1)+'. '+esc(TOPIC)+'</b><div>🎬 Жасалып жатыр...</div>';
+  queue.appendChild(item);
+  try{
+   let blob=await renderVideo(content.voice);
+   let url=URL.createObjectURL(blob);
+   item.innerHTML='<b>'+(n+1)+'. '+esc(TOPIC)+'</b>'+
+    '<video controls playsinline src="'+url+'"></video>'+
+    '<div class="row"><a class="btn pink" style="text-align:center;text-decoration:none" href="'+url+'" download="ji-video-'+(n+1)+'.'+videoExt+'">⬇️ Жүктеу</a>'+
+    '<button class="btn" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.dataset.t);alert(\'Көшірілді!\')" data-t="'+esc(content.publish).replace(/"/g,'&quot;')+'">📋 Атау көшіру</button></div>';
+  }catch(e){item.innerHTML='<b>'+(n+1)+'. '+esc(TOPIC)+'</b><div>⚠️ '+esc(e.message)+'</div>';}
+ }
+ msg(4,'Үш видео да дайын! 🔥 Жүктеп алып, TikTok-қа сала бер!');
+ await speak(4,'Үш видео да дайын! Жүктеп алып, ТикТокқа сала бер!');
+ cv.style.display='none';prog.style.display='none';
+ go.disabled=false;go3.disabled=false;}
+
 function approve(){after.style.display='block';showStage(3,true);
  msg(3,'Керемет! Дизайн мен музыканы өзім ойластырамын! 🎬');
  speak(3,'Керемет! Дизайн мен музыканы өзім ойластырамын!');
@@ -290,40 +408,25 @@ function approve(){after.style.display='block';showStage(3,true);
 async function copyCap(){try{await navigator.clipboard.writeText(R.publish);alert('Көшірілді! TikTok-та қойып жібер.')}catch(e){prompt('Көшіріп ал:',R.publish)}}
 function dl(){let b=new Blob([pack.textContent],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='ji-komanda-kontent.txt';a.click()}
 
-/* 🎨 СяоСяо дизайны өзі ойластырады: әр жолы басқа стиль */
+/* 🎨 Дизайн өзі ойластырады */
 const ctx=cv.getContext('2d');
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const PALETTES=[
- ['#2b1055','#7b2ff7','#f107a3','#ffd400'],
- ['#001219','#005f73','#0a9396','#ee9b00'],
- ['#1a1a2e','#16213e','#e94560','#ffd369'],
- ['#0f2027','#203a43','#2c5364','#7ee2a8'],
- ['#3a0ca3','#7209b7','#f72585','#4cc9f0'],
- ['#132a13','#31572c','#90a955','#ecf39e'],
- ['#5f0f40','#9a031e','#fb8b24','#e36414'],
- ['#000428','#004e92','#00c9ff','#92fe9d'],
- ['#232526','#414345','#f7971e','#ffd200'],
- ['#0b486b','#3b8686','#79bd9a','#cff09e']];
+ ['#2b1055','#7b2ff7','#f107a3','#ffd400'],['#001219','#005f73','#0a9396','#ee9b00'],
+ ['#1a1a2e','#16213e','#e94560','#ffd369'],['#0f2027','#203a43','#2c5364','#7ee2a8'],
+ ['#3a0ca3','#7209b7','#f72585','#4cc9f0'],['#132a13','#31572c','#90a955','#ecf39e'],
+ ['#5f0f40','#9a031e','#fb8b24','#ffcf56'],['#000428','#004e92','#00c9ff','#92fe9d'],
+ ['#232526','#414345','#f7971e','#ffd200'],['#0b486b','#3b8686','#79bd9a','#cff09e']];
 const PATTERNS=['circles','stripes','stars','waves','grid','rays','dots','agent'];
 const EMOJIS=['🔥','💡','⭐','🚀','💰','❤️','🎯','✨','👍','📱','🎬','💬'];
-let agentImgs=[];
-A.forEach(a=>{let im=new Image();im.src=a.img;agentImgs.push(im);});
+let agentImgs=[];A.forEach(a=>{let im=new Image();im.src=a.img;agentImgs.push(im);});
 function makeDesign(){
- return {
-  pal:pick(PALETTES),
-  pattern:pick(PATTERNS),
-  emoji:pick(EMOJIS),
-  textY:pick([.38,.5,.62,.72]),
-  fontSize:pick([52,58,64,70]),
-  font:pick(['system-ui','Georgia','Verdana','Impact']),
-  box:Math.random()<.5,
-  angle:Math.random()*Math.PI*2,
-  seed:Math.random()*1000,
-  tempo:pick([380,450,500,580,660]),
-  wave:pick(['sine','triangle','square']),
+ return {pal:pick(PALETTES),pattern:pick(PATTERNS),emoji:pick(EMOJIS),
+  fontSize:pick([56,62,68]),font:pick(['system-ui','Georgia','Verdana']),
+  box:Math.random()<.5,angle:Math.random()*Math.PI*2,seed:Math.random()*1000,
+  tempo:pick([380,450,500,580]),wave:pick(['sine','triangle']),
   notes:pick([[262,330,392,330],[294,370,440,370],[220,262,330,392],
-              [330,392,494,392],[196,247,294,247],[349,440,523,440]])
- };}
+              [330,392,494,392],[196,247,294,247],[349,440,523,440]])};}
 function draw(txt,p,design,idx){
  const Wd=720,H=1280,[c1,c2,c3,hl]=design.pal;
  const g=ctx.createLinearGradient(
@@ -336,8 +439,8 @@ function draw(txt,p,design,idx){
   let im=agentImgs[idx%agentImgs.length];
   if(im.complete&&im.naturalWidth){
    const k=Math.max(Wd/im.width,H/im.height)*(1.05+p*.08);
-   ctx.globalAlpha=.55;
-   ctx.drawImage(im,(Wd-im.width*k)/2,(H-im.height*k)/2-120,im.width*k,im.height*k);
+   ctx.globalAlpha=.5;
+   ctx.drawImage(im,(Wd-im.width*k)/2,(H-im.height*k)/2-100,im.width*k,im.height*k);
    ctx.globalAlpha=1;}
  }else if(design.pattern==='circles'){
   ctx.fillStyle='#ffffff20';
@@ -350,56 +453,55 @@ function draw(txt,p,design,idx){
  }else if(design.pattern==='stars'||design.pattern==='dots'){
   ctx.fillStyle='#ffffffcc';ctx.font='34px system-ui';ctx.textAlign='center';
   for(let i=0;i<26;i++){let x=(design.seed*(i+11))%Wd,y=(design.seed*(i+17))%H;
-   let tw=.5+.5*Math.sin(p*Math.PI*2+i);
-   ctx.globalAlpha=.35+tw*.65;
+   ctx.globalAlpha=.35+.65*(.5+.5*Math.sin(p*Math.PI*2+i));
    ctx.fillText(design.pattern==='stars'?'✦':'●',x,y);}
   ctx.globalAlpha=1;
  }else if(design.pattern==='waves'){
-  for(let w=0;w<4;w++){ctx.beginPath();ctx.strokeStyle='#ffffff2e';ctx.lineWidth=26;
+  for(let w=0;w<5;w++){ctx.beginPath();ctx.strokeStyle='#ffffff2e';ctx.lineWidth=26;
    for(let x=0;x<=Wd;x+=20){
-    let y=H*.22+w*220+Math.sin(x/90+p*Math.PI*2+w)*44;
+    let y=H*.16+w*210+Math.sin(x/90+p*Math.PI*2+w)*44;
     x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}ctx.stroke();}
  }else if(design.pattern==='grid'){
   ctx.strokeStyle='#ffffff1e';ctx.lineWidth=3;
   for(let x=0;x<=Wd;x+=72){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
   for(let y=0;y<=H;y+=72){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(Wd,y);ctx.stroke();}
  }else if(design.pattern==='rays'){
-  ctx.translate(Wd/2,H*.42);ctx.rotate(p*.35);
-  ctx.fillStyle='#ffffff16';
+  ctx.translate(Wd/2,H*.5);ctx.rotate(p*.35);ctx.fillStyle='#ffffff16';
   for(let i=0;i<12;i++){ctx.rotate(Math.PI/6);
-   ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,900,-.11,.11);ctx.fill();}
+   ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,950,-.11,.11);ctx.fill();}
  }
  ctx.restore();
- /* үлкен эмодзи */
- ctx.font='150px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
- ctx.globalAlpha=.92;
- ctx.fillText(design.emoji,Wd/2,H*.17+Math.sin(p*Math.PI*2)*14);
- ctx.globalAlpha=1;
- /* мәтін */
+ ctx.font='170px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.fillText(design.emoji,Wd/2,H*.2+Math.sin(p*Math.PI*2)*14);
  const fs=design.fontSize;
  ctx.font='900 '+fs+'px '+design.font;ctx.textAlign='left';ctx.textBaseline='middle';
  const rows=[[]];let width=0;
  txt.split(/\s+/).filter(Boolean).forEach((w,i)=>{
  const n=ctx.measureText(w+' ').width;
- if(width+n>Wd*0.84&&width){rows.push([]);width=0;}
+ if(width+n>Wd*0.86&&width){rows.push([]);width=0;}
  rows[rows.length-1].push([w,n,i]);width+=n;});
- const lineH=fs*1.45,top=H*design.textY-(rows.length-1)*lineH/2;
+ const totalWords=txt.split(/\s+/).filter(Boolean).length;
+ const active=Math.floor(p*totalWords);
+ const lineH=fs*1.45,top=H*.56-(rows.length-1)*lineH/2;
  if(design.box){
   ctx.fillStyle='rgba(0,0,0,.55)';
-  let bh=rows.length*lineH+44;
-  ctx.beginPath();ctx.roundRect(36,top-lineH/2-22,Wd-72,bh,34);ctx.fill();
+  ctx.beginPath();ctx.roundRect(32,top-lineH/2-24,Wd-64,rows.length*lineH+48,34);ctx.fill();
   ctx.strokeStyle=hl;ctx.lineWidth=4;ctx.stroke();}
  ctx.lineJoin='round';ctx.lineWidth=12;ctx.strokeStyle='#000';
  rows.forEach((r,j)=>{let x=Wd/2-r.reduce((a,w)=>a+w[1],0)/2;
  r.forEach(([w,n,i])=>{ctx.strokeText(w,x,top+j*lineH);
- ctx.fillStyle=i%3===2?hl:'#fff';ctx.fillText(w,x,top+j*lineH);x+=n;});});
- /* төменгі жолақ */
+ ctx.fillStyle=i===active?hl:(i<active?'#ffffff':'#ffffffb3');
+ ctx.fillText(w,x,top+j*lineH);x+=n;});});
  ctx.fillStyle=hl;ctx.fillRect(0,H-16,Wd*p,16);
 }
+/* ✂️ Сөйлем бөлінбейді */
 function chunks(text){
- let s=kkText(text).replace(/\s+/g,' ').split(/(?<=[.!?])\s+/).filter(Boolean),out=[];
- s.forEach(x=>{let w=x.split(' ');
- for(let i=0;i<w.length;i+=7)out.push(w.slice(i,i+7).join(' '));});
+ let s=cleanDisplay(text).replace(/\s+/g,' ')
+  .split(/(?<=[.!?])\s+/).filter(Boolean),out=[];
+ s.forEach(x=>{
+  let w=x.split(' ');
+  if(w.length<=10)out.push(x);
+  else for(let i=0;i<w.length;i+=8)out.push(w.slice(i,i+8).join(' '));});
  return out.length?out:[text];}
 function startMusic(ac,dest,design){
  let gain=ac.createGain();gain.gain.value=.1;gain.connect(dest);gain.connect(ac.destination);
@@ -420,54 +522,53 @@ function startMusic(ac,dest,design){
   step++;
  },design.tempo);
  return ()=>clearInterval(timer);}
+async function renderVideo(voiceText){
+ let design=makeDesign(),parts=chunks(voiceText),audios=[];
+ cv.style.display='block';prog.style.display='block';
+ for(let i=0;i<parts.length;i++){
+  progBar.style.width=Math.round(i/parts.length*40)+'%';
+  let r=await fetch(W+'/speak',{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({text:kkText(parts[i]).slice(0,190)})});
+  if(!r.ok)throw new Error('дауыс алынбады, код '+r.status);
+  audios.push(URL.createObjectURL(await r.blob()));}
+ let mime=['video/mp4;codecs=h264,aac','video/mp4','video/webm;codecs=vp8','video/webm']
+  .find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));
+ if(!mime)throw new Error('Бұл браузер видео жазбайды');
+ let ac=new (window.AudioContext||window.webkitAudioContext)();
+ await ac.resume();
+ let dest=ac.createMediaStreamDestination();
+ let stream=cv.captureStream(30);
+ dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+ let stopMusic=startMusic(ac,dest,design);
+ let rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:2500000}),data=[];
+ rec.ondataavailable=e=>{if(e.data.size)data.push(e.data)};
+ let done=new Promise(r=>rec.onstop=r);
+ draw(parts[0],0,design,0);rec.start(250);
+ for(let i=0;i<parts.length;i++){
+  progBar.style.width=(40+Math.round((i+1)/parts.length*60))+'%';
+  let frameDesign=Object.assign({},design,{
+   pattern:pick(PATTERNS),emoji:pick(EMOJIS),seed:Math.random()*1000});
+  let a=new Audio(audios[i]);
+  let src=ac.createMediaElementSource(a);
+  src.connect(dest);src.connect(ac.destination);
+  let start=Date.now(),dur=3000;
+  a.onloadedmetadata=()=>{if(a.duration)dur=a.duration*1000;};
+  let timer=setInterval(()=>draw(parts[i],
+   Math.min(1,(Date.now()-start)/dur),frameDesign,i),120);
+  await new Promise(res=>{a.onended=res;a.onerror=res;a.play().catch(res)});
+  clearInterval(timer);draw(parts[i],1,frameDesign,i);
+  await new Promise(r=>setTimeout(r,250));}
+ stopMusic();rec.stop();await done;try{ac.close()}catch(e){}
+ videoExt=mime.includes('mp4')?'mp4':'webm';
+ return new Blob(data,{type:mime});}
 async function makeVideo(){
  if(!R.voice){alert('Алдымен команда контент жасасын!');return}
  videoBtn.disabled=true;videoBtn.textContent='🎬 СяоСяо монтаждап жатыр...';
- cv.style.display='block';prog.style.display='block';preview.style.display='none';dlRow.style.display='none';
+ preview.style.display='none';dlRow.style.display='none';
  showStage(3,true);stageBadge.textContent='● Монтаждап жатыр';
- let design=makeDesign();
- msg(3,'Монтаж басталды! Жаңа дизайн ойластырдым 🎨 '+design.emoji);
- let parts=chunks(R.voice);
+ msg(3,'Монтаж басталды! Жаңа дизайн ойластырдым 🎨');
  try{
-  let audios=[];
-  for(let i=0;i<parts.length;i++){
-   progBar.style.width=Math.round(i/parts.length*40)+'%';
-   let r=await fetch(W+'/speak',{method:'POST',headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({text:parts[i].slice(0,190)})});
-   if(!r.ok)throw new Error('дауыс алынбады, код '+r.status);
-   audios.push(URL.createObjectURL(await r.blob()));}
-  let mime=['video/mp4;codecs=h264,aac','video/mp4','video/webm;codecs=vp8','video/webm']
-   .find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));
-  if(!mime)throw new Error('Бұл браузер видео жазбайды');
-  let ac=new (window.AudioContext||window.webkitAudioContext)();
-  await ac.resume();
-  let dest=ac.createMediaStreamDestination();
-  let stream=cv.captureStream(30);
-  dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
-  let stopMusic=startMusic(ac,dest,design);
-  let rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:2500000}),data=[];
-  rec.ondataavailable=e=>{if(e.data.size)data.push(e.data)};
-  let done=new Promise(r=>rec.onstop=r);
-  draw(parts[0],0,design,0);rec.start(250);
-  for(let i=0;i<parts.length;i++){
-   progBar.style.width=(40+Math.round((i+1)/parts.length*60))+'%';
-   /* әр кадрда дизайн сәл өзгереді */
-   let frameDesign=Object.assign({},design,{
-    pattern:pick(PATTERNS),emoji:pick(EMOJIS),
-    textY:pick([.42,.55,.66]),seed:Math.random()*1000});
-   let a=new Audio(audios[i]);
-   let src=ac.createMediaElementSource(a);
-   src.connect(dest);src.connect(ac.destination);
-   let start=Date.now();
-   let timer=setInterval(()=>draw(parts[i],
-    Math.min(1,(Date.now()-start)/3000),frameDesign,i),200);
-   await new Promise(res=>{a.onended=res;a.onerror=res;a.play().catch(res)});
-   clearInterval(timer);draw(parts[i],1,frameDesign,i);
-   await new Promise(r=>setTimeout(r,250));}
-  stopMusic();
-  rec.stop();await done;try{ac.close()}catch(e){}
-  videoExt=mime.includes('mp4')?'mp4':'webm';
-  videoBlob=new Blob(data,{type:mime});
+  videoBlob=await renderVideo(R.voice);
   if(videoUrl)URL.revokeObjectURL(videoUrl);
   videoUrl=URL.createObjectURL(videoBlob);
   preview.src=videoUrl;preview.style.display='block';
@@ -477,8 +578,7 @@ async function makeVideo(){
   preview.scrollIntoView({behavior:'smooth'});
  }catch(e){alert('Видео қатесі: '+e.message);prog.style.display='none';}
  stage.classList.remove('speaking');stageBadge.textContent='✅ Бітті';
- videoBtn.disabled=false;videoBtn.textContent='🎬 Басқа дизайнмен қайта жасау';
-}
+ videoBtn.disabled=false;videoBtn.textContent='🎬 Басқа дизайнмен қайта жасау';}
 function dlVideo(){
  if(!videoBlob)return;
  let a=document.createElement('a');a.href=videoUrl;
