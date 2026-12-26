@@ -1,4 +1,4 @@
-<!doctype html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ЖИ Команда — Өздері жасайды</title>
+<!doctype html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>AUA AI Creative Studio — ЖИ Команда</title>
 <style>*{box-sizing:border-box}body{margin:0;background:radial-gradient(600px 400px at 80% 0,#123,#05070d);color:#fff;font:15px system-ui}.app{max-width:520px;margin:auto;padding:14px}
 header{display:flex;align-items:center;gap:10px}.logo{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7dd3fc,#1d4ed8);display:grid;place-items:center;font-size:24px}
 h1{font-size:20px;margin:0}h1 span{color:#60a5fa}.sub{color:#9fb0c7;font-size:12px}
@@ -72,7 +72,7 @@ h1{font-size:20px;margin:0}h1 span{color:#60a5fa}.sub{color:#9fb0c7;font-size:12
 .qItem b{display:block;margin-bottom:8px}
 .qItem video{width:100%;max-width:240px;aspect-ratio:9/16;background:#000;border-radius:14px;display:block;margin:auto}
 </style></head><body><div class="app">
-<header><div class="logo">💡</div><div><h1>ЖИ <span>команда</span></h1><div class="sub">Өздері сөйлесіп, контент пен видео жасайды</div></div></header>
+<header><div class="logo">🎬</div><div><h1>AUA AI <span>Creative Studio</span></h1><div class="sub">ЖИ команда сценарийден видео жасайды</div></div></header>
 
 <div class="stage" id="stage">
 <img class="main" id="stageImg" src="aisultan.jpg">
@@ -102,7 +102,7 @@ h1{font-size:20px;margin:0}h1 span{color:#60a5fa}.sub{color:#9fb0c7;font-size:12
 <div class="final" id="final"><h2>✅ Дайын контент! Мақұлдайсың ба?</h2><pre id="pack"></pre>
 <div class="row"><button class="btn green" onclick="approve()">✅ Мақұлдаймын</button><button class="btn red" onclick="run()">🔄 Қайта жаса</button></div>
 <div id="after" style="display:none">
-<button class="big" id="videoBtn" onclick="makeVideo()" style="background:linear-gradient(90deg,#fe2c55,#7c3aed)">🎬 Видеоны өздерің жасаңдар!</button>
+<button class="big" id="videoBtn" onclick="makeVideo()" style="background:linear-gradient(90deg,#fe2c55,#7c3aed)">🎬 Режиссер, видеоны жаса!</button>
 <canvas id="cv" width="720" height="1280"></canvas>
 <div class="prog" id="prog"><i id="progBar"></i></div>
 <video id="preview" controls playsinline></video>
@@ -114,14 +114,14 @@ h1{font-size:20px;margin:0}h1 span{color:#60a5fa}.sub{color:#9fb0c7;font-size:12
 <button class="btn" onclick="dl()">⬇️ Сценарий жүктеу</button></div>
 </div>
 <div id="queue"></div>
-<p style="color:#9fb0c7;font-size:12px">Дизайн мен музыканы СяоСяо өзі ойластырады. TikTok автоматты салуға рұқсат бермейді, сондықтан жүктеп алып, соңғы батырманы өзің басасың.</p></div>
+<p style="color:#9fb0c7;font-size:12px">Сценарийден видео жасалады: стиль, кадр, музыка, камера, ауысу — бәрі автоматты. TikTok автоматты салуға рұқсат бермейді, сондықтан жүктеп алып, соңғы батырманы өзің басасың.</p></div>
 </div><script>
 const W='https://3dauavirtualstudioai.fokuskadam.workers.dev';
 const A=[
 {name:'Айсұлтан',role:'💡 Идея',img:'aisultan.jpg',ep:'/speak-boy'},
 {name:'Мөлдір',role:'✒️ Сценарий',img:'moldir.jpg',ep:'/speak'},
-{name:'Ержан',role:'🎤 Дауыс мәтіні',img:'erzhan.jpg',ep:'/speak-male'},
-{name:'СяоСяо',role:'🎬 Монтаж',img:'xiaoxiao.jpg',ep:'/speak'},
+{name:'Ержан',role:'🎤 Дауыс',img:'erzhan.jpg',ep:'/speak-male'},
+{name:'СяоСяо',role:'🎬 Бас режиссер',img:'xiaoxiao.jpg',ep:'/speak'},
 {name:'Медина',role:'📣 Жариялау',img:'medina.jpg',ep:'/speak'}];
 let R={},audio=null,videoBlob=null,videoUrl=null,videoExt='mp4',TOPIC='',AUD='🌍 Барлық адамға',curStage=0;
 dots.innerHTML=A.map((a,i)=>`<button class="dot" id="dot${i}" onclick="showStage(${i})"><img src="${a.img}"><span class="tick">✓</span></button>`).join('');
@@ -137,7 +137,6 @@ function showStage(i,speaking){
  A.forEach((a,j)=>document.getElementById('dot'+j).classList.toggle('on',j===i));}
 showStage(0,false);
 
-/* 🤖 Аудиторияны өзі табады */
 function detectAudience(t){
  t=(' '+t.toLowerCase()+' ');
  const rules=[
@@ -155,8 +154,6 @@ function showAudience(){
  AUD=detectAudience(t);
  audChip.textContent='🎯 Аудитория: '+AUD+' — Айсұлтан шешті';
  audChip.style.display='block';}
-
-/* 🎤 Дауыспен айту */
 function listenTopic(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){alert('Бұл браузерде микрофонмен жазу жоқ. Chrome-мен ашып көр.');return;}
@@ -172,7 +169,7 @@ function listenTopic(){
   alert('Дауыс естілмеді, қайта басып көр.');};
  rec.start();}
 
-/* 🎭 60 стиль = 12 формат × 5 үн */
+/* 🎭 60 сценарий стилі */
 const FORMATS=[
  {n:'❌ Қателіктер',h:'Көп адам {t} кезінде мына қателіктерді қайталай береді.',task:'Үш қателікті атап, әрқайсысын қалай түзететінін айт.'},
  {n:'🤔 Миф пен шындық',h:'{t} туралы айтылатынның көбі миф екенін білесің бе?',task:'Үш мифті атап, шындығын дәлелмен айт.'},
@@ -206,6 +203,35 @@ function pickStyle(used){
  try{localStorage.setItem('ji_styles',JSON.stringify(done))}catch(e){}
  STYLE.left=60-done.length;return STYLE;}
 function hookText(topic){return STYLE.hook.replace('{t}',topic.toLowerCase());}
+
+/* 🎬 75 монтаж стилі */
+const MONTAGE=[
+'Cinematic','Hollywood Style','Film Look','Epic Cinematic','Documentary',
+'Movie Trailer','Dramatic','Vintage Film','Film Grain','Anamorphic Look',
+'Modern Edit','Minimalist','Luxury Edit','Premium Commercial','Clean Edit',
+'Smooth Transition','Dynamic Edit','Aesthetic Edit','Corporate','Professional Promo',
+'TikTok Viral','Instagram Reels','YouTube Shorts','Podcast Edit','Vlog Style',
+'Storytelling','Talking Head','Fast Cut','Split Screen','Before & After',
+'3D Animation','Motion Graphics','Typography Animation','Glitch Effect','Neon Style',
+'Light Leak','Slow Motion','Speed Ramp','Zoom Transition','Parallax Effect',
+'Music Video','Beat Sync','Lyric Video','Visualizer','Emotional Music Edit',
+'Concert Edit','Wedding Highlight','Dance Edit',
+'Travel Cinematic','Drone Footage','Nature Documentary','Golden Hour',
+'Aerial Cinematic','Hyperlapse','Relaxing Aesthetic',
+'Teal & Orange','Dark Cinematic','Warm Tone','Cold Tone',
+'Moody Color Grading','Natural Color','HDR Look','High Contrast',
+'AI Video Edit','Surreal Edit','Fantasy Style','Sci-Fi','Cyberpunk',
+'Futuristic','Hologram Effect','3D Camera Movement','Hyperrealistic',
+'VFX Cinematic','AI Transformation','Seamless Loop'];
+function pickMontage(){
+ let done=[];
+ try{done=JSON.parse(localStorage.getItem('ji_montage')||'[]')}catch(e){}
+ let pool=MONTAGE.filter(s=>!done.includes(s));
+ if(!pool.length){done=[];pool=MONTAGE.slice();}
+ let name=pool[Math.floor(Math.random()*pool.length)];
+ done.push(name);
+ try{localStorage.setItem('ji_montage',JSON.stringify(done))}catch(e){}
+ return {name,left:75-done.length};}
 
 const KB=['','бір','екі','үш','төрт','бес','алты','жеті','сегіз','тоғыз'],
 KT=['','он','жиырма','отыз','қырық','елу','алпыс','жетпіс','сексен','тоқсан'];
@@ -243,8 +269,7 @@ function kkText(t){
 function cleanDisplay(t){
  return String(t||'')
  .replace(/(^|\s)бод(?=[\s,.!?]|$)/gi,'$1бот')
- .replace(/уатсап/gi,'WhatsApp')
- .replace(/тик ?ток/gi,'TikTok')
+ .replace(/уатсап/gi,'WhatsApp').replace(/тик ?ток/gi,'TikTok')
  .replace(/инстаграм/gi,'Instagram');}
 
 async function ai(t){
@@ -338,7 +363,6 @@ async function ensureTopic(){
   document.getElementById('topic').value=TOPIC;topicNow.textContent=TOPIC;}
  AUD=detectAudience(TOPIC);showAudience();return TOPIC;}
 
-/* 🤖 AI-ға бір рет барып, бәрін алады */
 async function makeContent(quiet,usedStyles){
  pickStyle(usedStyles);
  A.forEach((a,j)=>document.getElementById('dot'+j).classList.remove('done'));
@@ -377,7 +401,7 @@ TikTok атауы, сипаттама, 5 хэштег.`);
      montage:fallback(3),publish:fallback(4)};}
  const lines=[
   [0,r.idea],[1,'Сценарий дайын! '+String(r.script).split('\n')[0]],
-  [2,String(r.voice).split('.')[0]+'.'],[3,'Монтаж жоспары дайын! 🎬'],
+  [2,String(r.voice).split('.')[0]+'.'],[3,'Режиссер жоспары дайын! 🎬'],
   [4,'Атау мен хэштег дайын! 📣']];
  for(const [i,text] of lines){
   showStage(i,true);msg(i,text);
@@ -393,7 +417,7 @@ async function run(){
  await ensureTopic();
  R=await makeContent(false);
  pack.textContent='🎯 ТАҚЫРЫП: '+TOPIC+'\n🎯 АУДИТОРИЯ: '+AUD+
-  '\n🎭 СТИЛЬ: '+STYLE.name+
+  '\n🎭 СЦЕНАРИЙ СТИЛІ: '+STYLE.name+
   '\n\n🎤 ДИКТОР МӘТІНІ:\n'+cleanDisplay(R.voice)+
   '\n\n🎬 МОНТАЖ:\n'+R.montage+'\n\n📱 ЖАРИЯЛАУ:\n'+R.publish;
  final.style.display='block';final.scrollIntoView({behavior:'smooth'});
@@ -442,38 +466,67 @@ async function run3(){
  go.disabled=false;go3.disabled=false;}
 
 function approve(){after.style.display='block';showStage(3,true);
- msg(3,'Керемет! Дизайн мен музыканы өзім ойластырамын! 🎬');
- speak(3,'Керемет! Дизайн мен музыканы өзім ойластырамын!');
+ msg(3,'Керемет! Режиссер ретінде өзім жасаймын! 🎬');
+ speak(3,'Керемет! Режиссер ретінде өзім жасаймын!');
  videoBtn.scrollIntoView({behavior:'smooth'})}
 async function copyCap(){try{await navigator.clipboard.writeText(R.publish);alert('Көшірілді! TikTok-та қойып жібер.')}catch(e){prompt('Көшіріп ал:',R.publish)}}
 function dl(){let b=new Blob([pack.textContent],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='ji-komanda-kontent.txt';a.click()}
 
-/* 🎨 Дизайн өзі ойластырады */
+/* 🎨 Дизайн: 75 стильдің әрқайсысының өз түсі мен эффектісі */
 const ctx=cv.getContext('2d');
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const PALETTES=[
- ['#2b1055','#7b2ff7','#f107a3','#ffd400'],['#001219','#005f73','#0a9396','#ee9b00'],
- ['#1a1a2e','#16213e','#e94560','#ffd369'],['#0f2027','#203a43','#2c5364','#7ee2a8'],
- ['#3a0ca3','#7209b7','#f72585','#4cc9f0'],['#132a13','#31572c','#90a955','#ecf39e'],
- ['#5f0f40','#9a031e','#fb8b24','#ffcf56'],['#000428','#004e92','#00c9ff','#92fe9d'],
- ['#232526','#414345','#f7971e','#ffd200'],['#0b486b','#3b8686','#79bd9a','#cff09e']];
 const PATTERNS=['circles','stripes','stars','waves','grid','rays','dots','agent'];
 const EMOJIS=['🔥','💡','⭐','🚀','💰','❤️','🎯','✨','👍','📱','🎬','💬'];
 let agentImgs=[];A.forEach(a=>{let im=new Image();im.src=a.img;agentImgs.push(im);});
-function makeDesign(){
- return {pal:pick(PALETTES),pattern:pick(PATTERNS),emoji:pick(EMOJIS),
-  fontSize:pick([56,62,68]),font:pick(['system-ui','Georgia','Verdana']),
-  box:Math.random()<.5,angle:Math.random()*Math.PI*2,seed:Math.random()*1000,
-  tempo:pick([380,450,500,580]),wave:pick(['sine','triangle']),
+function makeDesign(forcedName){
+ let m=forcedName&&MONTAGE.includes(forcedName)
+  ?{name:forcedName,left:''}:pickMontage();
+ let i=MONTAGE.indexOf(m.name);
+ let cat=i<10?0:i<20?1:i<30?2:i<40?3:i<48?4:i<55?5:i<63?6:7;
+ const catPal=[
+  ['#0b0b0f','#1c1c26','#3a2e1e','#e8c476'],
+  ['#101418','#1f2a33','#2e3d4a','#ffffff'],
+  ['#160a2e','#3b0f5e','#fe2c55','#25f4ee'],
+  ['#050510','#0d1b4c','#7b2ff7','#00f5d4'],
+  ['#1a0525','#4a0e4e','#d90429','#ffd60a'],
+  ['#062a2a','#0b5563','#e07a2f','#ffe8b3'],
+  ['#042f3e','#0e5a6d','#e07a2f','#ffd9a0'],
+  ['#03001c','#301b70','#00d4ff','#ff2fb3']];
+ const catPattern=[
+  ['agent','rays','circles'],['grid','dots','stripes'],
+  ['stripes','stars','agent'],['rays','grid','stars'],
+  ['waves','circles','rays'],['waves','circles','agent'],
+  ['circles','waves','dots'],['grid','rays','stars']];
+ return {montage:m.name,montageLeft:m.left,
+  pal:catPal[cat],pattern:pick(catPattern[cat]),emoji:pick(EMOJIS),
+  fontSize:cat===1?52:pick([56,62,68]),
+  font:cat===0?'Georgia':cat===1?'Verdana':'system-ui',
+  box:cat!==1,angle:Math.random()*Math.PI*2,seed:Math.random()*1000,
+  tempo:[620,520,420,460,380,560,540,440][cat],
+  wave:cat===4?'square':'sine',
+  grain:[2,3,7,8,34,55,60].includes(i),
+  vignette:cat===0||cat===6,
+  bars:[0,1,3,5,9,48,52].includes(i),
+  glitch:[33,67,68].includes(i),
+  neon:[34,67,69].includes(i),
+  split:i===28,
+  camera:'тұрақты',transition:'жұмсақ',
   notes:pick([[262,330,392,330],[294,370,440,370],[220,262,330,392],
               [330,392,494,392],[196,247,294,247],[349,440,523,440]])};}
 function draw(txt,p,design,idx){
  const Wd=720,H=1280,[c1,c2,c3,hl]=design.pal;
+ ctx.save();
+ if(design.camera==='жақындау'){
+  let s=1+p*.12;ctx.translate(Wd/2,H/2);ctx.scale(s,s);ctx.translate(-Wd/2,-H/2);}
+ else if(design.camera==='алыстау'){
+  let s=1.12-p*.12;ctx.translate(Wd/2,H/2);ctx.scale(s,s);ctx.translate(-Wd/2,-H/2);}
+ else if(design.camera==='солға')ctx.translate(-p*46,0);
+ else if(design.camera==='оңға')ctx.translate(p*46-46,0);
  const g=ctx.createLinearGradient(
   Wd/2+Math.cos(design.angle)*Wd/2,H/2+Math.sin(design.angle)*H/2,
   Wd/2-Math.cos(design.angle)*Wd/2,H/2-Math.sin(design.angle)*H/2);
  g.addColorStop(0,c1);g.addColorStop(.55,c2);g.addColorStop(1,c3);
- ctx.fillStyle=g;ctx.fillRect(0,0,Wd,H);
+ ctx.fillStyle=g;ctx.fillRect(-80,-80,Wd+160,H+160);
  ctx.save();
  if(design.pattern==='agent'){
   let im=agentImgs[idx%agentImgs.length];
@@ -527,12 +580,38 @@ function draw(txt,p,design,idx){
  if(design.box){
   ctx.fillStyle='rgba(0,0,0,.55)';
   ctx.beginPath();ctx.roundRect(32,top-lineH/2-24,Wd-64,rows.length*lineH+48,34);ctx.fill();
-  ctx.strokeStyle=hl;ctx.lineWidth=4;ctx.stroke();}
+  ctx.strokeStyle=hl;ctx.lineWidth=4;
+  if(design.neon){ctx.shadowColor=hl;ctx.shadowBlur=26;}
+  ctx.stroke();ctx.shadowBlur=0;}
  ctx.lineJoin='round';ctx.lineWidth=12;ctx.strokeStyle='#000';
  rows.forEach((r,j)=>{let x=Wd/2-r.reduce((a,w)=>a+w[1],0)/2;
  r.forEach(([w,n,i])=>{ctx.strokeText(w,x,top+j*lineH);
  ctx.fillStyle=i===active?hl:(i<active?'#ffffff':'#ffffffb3');
  ctx.fillText(w,x,top+j*lineH);x+=n;});});
+ if(design.split){ctx.fillStyle='#ffffff55';ctx.fillRect(Wd/2-3,0,6,H);}
+ if(design.glitch&&Math.random()<.5){
+  ctx.fillStyle='rgba(0,245,212,.25)';ctx.fillRect(0,Math.random()*H,Wd,26);
+  ctx.fillStyle='rgba(254,44,85,.25)';ctx.fillRect(0,Math.random()*H,Wd,18);}
+ if(design.grain){
+  ctx.fillStyle='#ffffff';
+  for(let k=0;k<260;k++){ctx.globalAlpha=Math.random()*.16;
+   ctx.fillRect(Math.random()*Wd,Math.random()*H,2,2);}
+  ctx.globalAlpha=1;}
+ if(design.vignette){
+  let vg=ctx.createRadialGradient(Wd/2,H/2,H*.28,Wd/2,H/2,H*.72);
+  vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.62)');
+  ctx.fillStyle=vg;ctx.fillRect(0,0,Wd,H);}
+ if(design.bars){ctx.fillStyle='#000';ctx.fillRect(0,0,Wd,92);ctx.fillRect(0,H-92,Wd,92);}
+ ctx.font='800 30px system-ui';ctx.textAlign='center';ctx.fillStyle='#ffffffcc';
+ ctx.fillText('🎬 '+design.montage,Wd/2,design.bars?52:44);
+ ctx.restore();
+ if(p<.18){
+  let a=1-p/.18;
+  if(design.transition==='жарқыл'){
+   ctx.fillStyle='rgba(255,255,255,'+(a*.85)+')';ctx.fillRect(0,0,Wd,H);}
+  else if(design.transition==='жылжу'){
+   ctx.fillStyle='rgba(0,0,0,'+a+')';ctx.fillRect(0,0,Wd*a,H);}
+  else{ctx.fillStyle='rgba(0,0,0,'+(a*.9)+')';ctx.fillRect(0,0,Wd,H);}}
  ctx.fillStyle=hl;ctx.fillRect(0,H-16,Wd*p,16);
 }
 function chunks(text){
@@ -542,6 +621,33 @@ function chunks(text){
   if(w.length<=10)out.push(x);
   else for(let i=0;i<w.length;i+=8)out.push(w.slice(i,i+8).join(' '));});
  return out.length?out:[text];}
+
+/* 🎬 Бас режиссер: сценарийді талдап, көріністерге бөледі */
+async function directorPlan(parts){
+ let plan=null;
+ try{
+  let out=await ai(
+`Сен бас режиссерсің. Мына диктор мәтіні ${parts.length} көрініске бөлінген:
+${parts.map((p,i)=>(i+1)+'. '+p).join('\n')}
+Әр көрініске мына 75 монтаж стилінің ішінен ең қолайлысын таңда:
+${MONTAGE.join(', ')}
+Әр жолды дәл былай жаз, басқа ештеңе жазба:
+КӨРІНІС|стиль аты|камера|ауысу|эмодзи
+Камера: жақындау, алыстау, солға, оңға, тұрақты.
+Ауысу: жұмсақ, жылжу, үлкею, жарқыл.`);
+  plan=out.split('\n').filter(l=>l.includes('|')).map(l=>{
+   let parts2=l.split('|').map(s=>s.trim());
+   return {style:parts2[1],camera:parts2[2],transition:parts2[3],emoji:parts2[4]};});
+  if(plan.length<parts.length)plan=null;
+ }catch(e){plan=null;}
+ if(!plan){
+  const cams=['жақындау','солға','алыстау','оңға','тұрақты'];
+  const trans=['жұмсақ','жылжу','үлкею','жарқыл'];
+  plan=parts.map((p,i)=>({style:pickMontage().name,
+   camera:cams[i%cams.length],transition:trans[i%trans.length],
+   emoji:pick(EMOJIS)}));}
+ return plan;}
+
 function startMusic(ac,dest,design){
  let gain=ac.createGain();gain.gain.value=.1;gain.connect(dest);gain.connect(ac.destination);
  let step=0;
@@ -561,8 +667,15 @@ function startMusic(ac,dest,design){
   step++;
  },design.tempo);
  return ()=>clearInterval(timer);}
+
 async function renderVideo(voiceText){
- let design=makeDesign(),parts=chunks(voiceText),audios=[];
+ let parts=chunks(voiceText),audios=[];
+ showStage(3,true);
+ msg(3,'Режиссер ретінде сценарийді талдап жатырмын 🎬');
+ let plan=await directorPlan(parts);
+ let design=makeDesign(plan[0].style);
+ window.designName=plan.map(p=>p.style).join(' → ');
+ msg(3,'Жоспар дайын: '+plan.length+' көрініс 🎬 '+plan[0].style);
  cv.style.display='block';prog.style.display='block';
  for(let i=0;i<parts.length;i++){
   progBar.style.width=Math.round(i/parts.length*40)+'%';
@@ -585,8 +698,12 @@ async function renderVideo(voiceText){
  draw(parts[0],0,design,0);rec.start(250);
  for(let i=0;i<parts.length;i++){
   progBar.style.width=(40+Math.round((i+1)/parts.length*60))+'%';
-  let frameDesign=Object.assign({},design,{
-   pattern:pick(PATTERNS),emoji:pick(EMOJIS),seed:Math.random()*1000});
+  let scene=plan[i]||plan[plan.length-1];
+  let frameDesign=Object.assign(makeDesign(scene.style),{
+   emoji:scene.emoji||pick(EMOJIS),
+   camera:scene.camera,transition:scene.transition,
+   tempo:design.tempo,notes:design.notes,wave:design.wave});
+  msg(3,(i+1)+'-көрініс: '+scene.style+' 🎥 '+scene.camera);
   let a=new Audio(audios[i]);
   let src=ac.createMediaElementSource(a);
   src.connect(dest);src.connect(ac.destination);
@@ -600,27 +717,27 @@ async function renderVideo(voiceText){
  stopMusic();rec.stop();await done;try{ac.close()}catch(e){}
  videoExt=mime.includes('mp4')?'mp4':'webm';
  return new Blob(data,{type:mime});}
+
 async function makeVideo(){
  if(!R.voice){alert('Алдымен команда контент жасасын!');return}
- videoBtn.disabled=true;videoBtn.textContent='🎬 СяоСяо монтаждап жатыр...';
+ videoBtn.disabled=true;videoBtn.textContent='🎬 Режиссер жасап жатыр...';
  preview.style.display='none';dlRow.style.display='none';
- showStage(3,true);stageBadge.textContent='● Монтаждап жатыр';
- msg(3,'Монтаж басталды! Жаңа дизайн ойластырдым 🎨');
+ showStage(3,true);stageBadge.textContent='● Жасап жатыр';
  try{
   videoBlob=await renderVideo(R.voice);
   if(videoUrl)URL.revokeObjectURL(videoUrl);
   videoUrl=URL.createObjectURL(videoBlob);
   preview.src=videoUrl;preview.style.display='block';
   dlRow.style.display='flex';prog.style.display='none';
-  msg(3,'Видео дайын! 🎬 Дизайн да, музыка да өзімнен!');
-  await speak(3,'Видео дайын! Дизайн да, музыка да өзімнен!');
+  msg(3,'Видео дайын! 🎬 '+window.designName);
+  await speak(3,'Видео дайын! Көріністерді өзім жоспарладым!');
   preview.scrollIntoView({behavior:'smooth'});
  }catch(e){alert('Видео қатесі: '+e.message);prog.style.display='none';}
  stage.classList.remove('speaking');stageBadge.textContent='✅ Бітті';
- videoBtn.disabled=false;videoBtn.textContent='🎬 Басқа дизайнмен қайта жасау';}
+ videoBtn.disabled=false;videoBtn.textContent='🎬 Басқа жоспармен қайта жасау';}
 function dlVideo(){
  if(!videoBlob)return;
  let a=document.createElement('a');a.href=videoUrl;
- a.download='ji-komanda-tiktok.'+videoExt;a.click();
+ a.download='aua-creative-studio.'+videoExt;a.click();
  if(videoExt==='webm')alert('⚠️ WEBM шықты. TikTok қабылдамаса, CapCut-пен MP4 қылып экспортта.');}
 </script></body></html>
