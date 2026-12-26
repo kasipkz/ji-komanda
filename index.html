@@ -105,7 +105,7 @@ function showStage(i,sp){stageImg.src=A[i].img;stageName.textContent=A[i].name;s
 showStage(0,false);
 function detectAudience(t){t=' '+t.toLowerCase()+' ';
  const rules=[[/ана|бала|үйде|тамақ|рецепт|үнемде|отбасы|келін/,'👩 Аналарға'],
- [/кәсіп|бизнес|сату|сауда|клиент|бот|чат|дүкен|маркетинг|табыс|жарнама/,'💼 Кәсіпкерлерге'],
+ [/кәсіп|бизнес|сату|сауда|клиент|бот|бод|чат|дүкен|маркетинг|табыс|жарнама/,'💼 Кәсіпкерлерге'],
  [/ойын|жас|мектеп|студент|телефон|тикток|тренд|спорт|футбол/,'🧑 Жастарға'],
  [/денсаулық|ауру|дәрі|ем|жаттығу|салмақ|ұйқы/,'❤️ Денсаулыққа мән беретіндерге'],
  [/көлік|машина|жүргізу/,'🚗 Жүргізушілерге'],[/ауыл|мал|егін/,'🌾 Ауыл адамдарына']];
@@ -148,7 +148,7 @@ function pickStyle(used){
  STYLE=pool[Math.floor(Math.random()*pool.length)];done.push(STYLE.name);
  try{localStorage.setItem('ji_styles',JSON.stringify(done))}catch(e){}
  STYLE.left=60-done.length;return STYLE;}
-function hookText(t){return STYLE.hook.replace('{t}',t.toLowerCase())}
+function hookText(t){return STYLE.hook.replace('{t}',cleanDisplay(t).toLowerCase())}
 const MONTAGE=['Cinematic','Hollywood Style','Film Look','Epic Cinematic','Documentary','Movie Trailer','Dramatic','Vintage Film','Film Grain','Anamorphic Look','Modern Edit','Minimalist','Luxury Edit','Premium Commercial','Clean Edit','Smooth Transition','Dynamic Edit','Aesthetic Edit','Corporate','Professional Promo','TikTok Viral','Instagram Reels','YouTube Shorts','Podcast Edit','Vlog Style','Storytelling','Talking Head','Fast Cut','Split Screen','Before & After','3D Animation','Motion Graphics','Typography Animation','Glitch Effect','Neon Style','Light Leak','Slow Motion','Speed Ramp','Zoom Transition','Parallax Effect','Music Video','Beat Sync','Lyric Video','Visualizer','Emotional Music Edit','Concert Edit','Wedding Highlight','Dance Edit','Travel Cinematic','Drone Footage','Nature Documentary','Golden Hour','Aerial Cinematic','Hyperlapse','Relaxing Aesthetic','Teal & Orange','Dark Cinematic','Warm Tone','Cold Tone','Moody Color Grading','Natural Color','HDR Look','High Contrast','AI Video Edit','Surreal Edit','Fantasy Style','Sci-Fi','Cyberpunk','Futuristic','Hologram Effect','3D Camera Movement','Hyperrealistic','VFX Cinematic','AI Transformation','Seamless Loop'];
 function pickMontage(){let done=[];try{done=JSON.parse(localStorage.getItem('ji_montage')||'[]')}catch(e){}
  let pool=MONTAGE.filter(s=>!done.includes(s));if(!pool.length){done=[];pool=MONTAGE.slice();}
@@ -165,16 +165,18 @@ function kkNum(n){n=Number(n);if(n===0)return 'нөл';let o=[];
  if(n>=100){let q=Math.floor(n/100);o.push((q>1?KB[q]+' ':'')+'жүз');n%=100;}
  if(n>=10){o.push(KT[Math.floor(n/10)]);n%=10;}
  if(n)o.push(KB[n]);return o.join(' ');}
-function kkText(t){return String(t||'')
- .replace(/TikTok/gi,'ТикТок').replace(/Instagram/gi,'Инстаграм').replace(/YouTube/gi,'Ютуб').replace(/【entity-WhatsApp¦canonical_name=WhatsApp】/gi,'Уатсап')
+function kkText(t){return cleanDisplay(t)
+ .replace(/TikTok/gi,'ТикТок').replace(/Instagram/gi,'Инстаграм').replace(/YouTube/gi,'Ютуб').replace(/ WhatsApp/gi,'Уатсап')
  .replace(/(\d)[ \u00a0](?=\d{3}(?!\d))/g,'$1')
  .replace(/(^|[^A-Za-z0-9#_-])(\d+)(?![A-Za-z0-9_])/g,(m,p,a)=>a.length>12?m:p+kkNum(a))
  .replace(/\s*%/g,' пайыз');}
-function cleanDisplay(t){return String(t||'').replace(/уатсап/gi,'【entity-WhatsApp¦canonical_name=WhatsApp】')
+function cleanDisplay(t){return String(t||'')
+ .replace(/чат бод/gi,'чат бот').replace(/(^|\s)бод(?=[\s,.!?]|$)/gi,'$1бот')
+ .replace(/уатсап/gi,' WhatsApp')
  .replace(/тик ?ток/gi,'TikTok').replace(/инстаграм/gi,'Instagram');}
 async function ai(t){
  let r=await fetch(W+'/',{method:'POST',headers:{'Content-Type':'application/json'},
- body:JSON.stringify({text:'Тек таза, сауатты қазақ тілінде жаз. Сандарды қазақша сөзбен жаз. '+t})});
+ body:JSON.stringify({text:'Тек таза, сауатты қазақ тілінде жаз. Сандарды қазақша сөзбен жаз. Чат бот деп жаз, бод деп жазба. '+t})});
  let txt=await r.text(),d=null;try{d=JSON.parse(txt)}catch(e){}
  if(d&&d.candidates&&d.candidates[0]&&d.candidates[0].content)
   return d.candidates[0].content.parts.map(p=>p.text||'').join('').replace(/\*\*/g,'').trim();
@@ -186,10 +188,10 @@ async function testAI(){msg(0,'AI тексеріп жатырмын... 🔍');
   body:JSON.stringify({text:'Сәлем деп бір сөз жаз'})});
   alert('Код: '+r.status+'\n\nЖауап:\n'+(await r.text()).slice(0,500));
  }catch(e){alert('Қосылу қатесі: '+e.message);}}
-const AUTO_TOPICS=['үйде ақша үнемдеудің оңай жолы','【entity-WhatsApp¦canonical_name=WhatsApp】 чат ботпен клиент көбейту',
+const AUTO_TOPICS=['үйде ақша үнемдеудің оңай жолы',' WhatsApp чат ботпен клиент көбейту',
 'телефонмен әдемі видео түсіру құпиясы','таңертең сергек оянудың жолы',
 'TikTok-та қаралым көбейтудің үш қателігі','үйде дәмді тамақты тез жасау'];
-function fallback(i){const t=TOPIC;return [
+function fallback(i){const t=cleanDisplay(TOPIC);return [
  hookText(t)+' Бүгін нақты мысалмен көрсетемін. Соңына дейін қара!',
  'Кадр бір: ілмек. Кадр екі: мәселе. Кадр үш: шешім. Кадр төрт: пікір жазуға шақыру.',
  hookText(t)+' Біріншісі, ең маңыздысынан баста. Екіншісі, күнде аздап қайтала. Үшіншісі, нәтижені жазып жүр. Сен қалай ойлайсың, пікірге жаз!',
@@ -229,13 +231,13 @@ function msg(i,t,err){let clean=String(t).replace(/\s+/g,' ').trim();
  track.style.animationDuration=Math.max(7,Math.min(26,clean.length/7))+'s';
  track.classList.add('run');}
 msg(0,'Команда дайын! Стиль таңда немесе Авто қалдыр 🚀');
-async function ensureTopic(){TOPIC=document.getElementById('topic').value.trim();
+async function ensureTopic(){TOPIC=cleanDisplay(document.getElementById('topic').value.trim());
  if(!TOPIC){showStage(0,true);msg(0,'Тақырып жоқ па? Өзім ойлап табамын! 💡');
   await speak(0,'Тақырып жоқ па? Өзім ойлап табамын!');
   try{let t=await ai('TikTok-қа бүгін өтімді бір тақырып ұсын. Тек тақырыпты жаз, бір жол, тырнақшасыз.');
-   TOPIC=t.split('\n')[0].replace(/^[-•\d.\s]+/,'').slice(0,80);
-  }catch(e){TOPIC=AUTO_TOPICS[Math.floor(Math.random()*AUTO_TOPICS.length)];}
-  document.getElementById('topic').value=TOPIC;topicNow.textContent=TOPIC;}
+   TOPIC=cleanDisplay(t.split('\n')[0].replace(/^[-•\d.\s]+/,'').slice(0,80));
+  }catch(e){TOPIC=AUTO_TOPICS[Math.floor(Math.random()*AUTO_TOPICS.length)];}}
+ document.getElementById('topic').value=TOPIC;topicNow.textContent=TOPIC;
  AUD=detectAudience(TOPIC);showAudience();return TOPIC;}
 async function makeContent(quiet,used){
  pickStyle(used);
@@ -257,9 +259,9 @@ TikTok видеоға нақты мазмұн жаз, нақты мысал ме
 Монтаж жоспары қысқа тізім.
 [ЖАРИЯЛАУ]
 TikTok атауы, сипаттама, 5 хэштег.`);
-  const part=n=>{let m=out.split('['+n+']')[1];return m?m.split('[')[0].trim():'';};
+  const part=n=>{let m=out.split('['+n+']')[1];return m?cleanDisplay(m.split('[')[0].trim()):'';};
   r={idea:part('ИДЕЯ'),script:part('СЦЕНАРИЙ'),voice:part('ДАУЫС'),montage:part('МОНТАЖ'),publish:part('ЖАРИЯЛАУ')};
-  if(!r.voice){let o2=await ai('Тақырып: '+TOPIC+'. Стиль: '+STYLE.name+'. TikTok диктор мәтіні, 60 сөз, үш қадам. Тек мәтін.');
+  if(!r.voice){let o2=cleanDisplay(await ai('Тақырып: '+TOPIC+'. Стиль: '+STYLE.name+'. TikTok диктор мәтіні, 60 сөз, үш қадам. Тек мәтін.'));
    r.voice=o2;r.idea=r.idea||o2;r.script=r.script||o2;
    r.montage=r.montage||'Режиссер жоспарлайды';r.publish=r.publish||TOPIC+' 🔥 #қазақша #тикток';}
  }catch(e){msg(0,'⚠️ AI: '+e.message+'. Үлгімен жалғастырамын!',true);
@@ -290,7 +292,7 @@ async function run3(){go.disabled=true;go3.disabled=true;toggleTopic(true);
  await speak(0,'Бүгінгі үш видеоның тақырыбын ойластырамын!');
  let topics=[];
  try{let t=await ai('TikTok-қа бүгін өтімді 3 тақырып ұсын. Әрқайсысы бөлек жолда, нөмірсіз.');
-  topics=t.split('\n').map(s=>s.replace(/^[-•\d.\s]+/,'').trim()).filter(Boolean).slice(0,3);}catch(e){}
+  topics=t.split('\n').map(s=>cleanDisplay(s.replace(/^[-•\d.\s]+/,'').trim())).filter(Boolean).slice(0,3);}catch(e){}
  while(topics.length<3)topics.push(AUTO_TOPICS[Math.floor(Math.random()*AUTO_TOPICS.length)]);
  pack.textContent='🔥 БҮГІНГІ 3 ТАҚЫРЫП:\n'+topics.map((t,i)=>(i+1)+'. '+t).join('\n');
  final.scrollIntoView({behavior:'smooth'});let used=[];
@@ -328,13 +330,14 @@ async function directorPlan(parts){
  const cams=['жақындау','солға','алыстау','оңға','тұрақты'],trans=['жұмсақ','жылжу','үлкею','жарқыл'];
  if(montageSel.value)return parts.map((p,i)=>({style:montageSel.value,camera:cams[i%5],transition:trans[i%4]}));
  let plan=null;
- try{let out=await ai(
+ try{let out=await Promise.race([ai(
 `Сен бас режиссерсің. Диктор мәтіні ${parts.length} көрініске бөлінген:
 ${parts.map((p,i)=>(i+1)+'. '+p).join('\n')}
 Әр көрініске мына 75 стильдің ішінен қолайлысын таңда: ${MONTAGE.join(', ')}
 Әр жолды дәл былай жаз, басқа ештеңе жазба:
 КӨРІНІС|стиль аты|камера|ауысу
-Камера: жақындау, алыстау, солға, оңға, тұрақты. Ауысу: жұмсақ, жылжу, үлкею, жарқыл.`);
+Камера: жақындау, алыстау, солға, оңға, тұрақты. Ауысу: жұмсақ, жылжу, үлкею, жарқыл.`),
+  new Promise((_,rej)=>setTimeout(()=>rej(new Error('уақыт')),20000))]);
   plan=out.split('\n').filter(l=>l.includes('|')).map(l=>{
    let q=l.split('|').map(s=>s.trim());return {style:q[1],camera:q[2],transition:q[3]};});
   if(plan.length<parts.length)plan=null;
@@ -402,6 +405,7 @@ async function renderVideo(voiceText){
  msg(3,'Жоспар дайын: '+plan.length+' көрініс 🎬 '+plan[0].style);
  cv.style.display='block';prog.style.display='block';
  for(let i=0;i<parts.length;i++){progBar.style.width=Math.round(i/parts.length*40)+'%';
+  msg(3,'Дауыс жазып жатырмын: '+(i+1)+'/'+parts.length+' 🎤');
   let r=await fetch(W+'/speak',{method:'POST',headers:{'Content-Type':'application/json'},
   body:JSON.stringify({text:kkText(parts[i]).slice(0,190)})});
   if(!r.ok)throw new Error('дауыс алынбады, код '+r.status);
@@ -443,6 +447,7 @@ async function makeVideo(){
  videoBtn.disabled=true;videoBtn.textContent='🎬 Режиссер жасап жатыр...';
  preview.style.display='none';dlRow.style.display='none';
  showStage(3,true);stageBadge.textContent='● Жасап жатыр';
+ msg(3,'Видеоны бастаймын, күт 🎬');
  try{videoBlob=await renderVideo(R.voice);
   if(videoUrl)URL.revokeObjectURL(videoUrl);
   videoUrl=URL.createObjectURL(videoBlob);
@@ -451,7 +456,8 @@ async function makeVideo(){
   msg(3,'Видео дайын! 🎬 '+designName);
   await speak(3,'Видео дайын! Көріністерді өзім жоспарладым!');
   preview.scrollIntoView({behavior:'smooth'});
- }catch(e){alert('Видео қатесі: '+e.message);prog.style.display='none';}
+ }catch(e){msg(3,'⚠️ Видео қатесі: '+e.message,true);
+  alert('Видео қатесі: '+e.message);prog.style.display='none';}
  stage.classList.remove('speaking');stageBadge.textContent='✅ Бітті';
  videoBtn.disabled=false;videoBtn.textContent='🎬 Басқа жоспармен қайта жасау';}
 function dlVideo(){if(!videoBlob)return;
