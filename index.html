@@ -11,7 +11,7 @@ h1{font-size:20px;margin:0}h1 span{color:#60a5fa}.sub{color:#9fb0c7;font-size:12
 .badge{position:absolute;right:8px;top:8px;background:#000b;border-radius:16px;padding:4px 9px;font-size:11px;display:none}.agent.active .badge,.agent.done .badge{display:block}
 .wide{grid-column:1/-1;width:72%;justify-self:center;aspect-ratio:16/9}
 .box{margin-top:14px;background:#0b1b33;border:1px solid #1d4ed8;border-radius:18px;padding:13px}
-.box input,.box select{width:100%;background:#0d1424;border:1px solid #263247;border-radius:12px;color:#fff;padding:12px;margin-top:8px}
+.box input,.box select{width:100%;background:#0d1424;border:1px solid #263247;border-radius:12px;color:#fff;padding:12px;margin-top:8px;font-size:16px}
 .big{width:100%;margin-top:10px;border:0;border-radius:14px;padding:15px;background:linear-gradient(90deg,#2563eb,#22c55e);color:#fff;font-weight:900;font-size:16px}
 .big:disabled{opacity:.5}
 .feed{margin-top:14px;display:grid;gap:9px}
@@ -21,10 +21,15 @@ h1{font-size:20px;margin:0}h1 span{color:#60a5fa}.sub{color:#9fb0c7;font-size:12
 .final{display:none;margin-top:14px;background:#0c2418;border:1px solid #22c55e;border-radius:18px;padding:14px}
 .final h2{margin:0 0 8px;font-size:17px}.final pre{white-space:pre-wrap;color:#dbeafe;font:14px system-ui;line-height:1.5}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.btn{flex:1;border:0;border-radius:12px;padding:13px;background:#2563eb;color:#fff;font-weight:800}
-.btn.green{background:#16a34a}.btn.red{background:#334155}
+.btn{flex:1;border:0;border-radius:12px;padding:13px;background:#2563eb;color:#fff;font-weight:800;font-family:inherit;cursor:pointer}
+.btn.green{background:#16a34a}.btn.red{background:#334155}.btn.pink{background:#fe2c55}
+.btn:disabled{opacity:.5}
+#cv{width:100%;max-width:280px;aspect-ratio:9/16;background:#000;border-radius:16px;display:none;margin:12px auto}
+#preview{width:100%;max-width:280px;aspect-ratio:9/16;background:#000;border-radius:16px;display:none;margin:12px auto}
+.prog{height:14px;background:#1a1e26;border-radius:99px;overflow:hidden;margin-top:10px;display:none}
+.prog i{display:block;height:100%;width:0;background:#fe2c55}
 </style></head><body><div class="app">
-<header><div class="logo">💡</div><div><h1>ЖИ <span>команда</span></h1><div class="sub">Өздері сөйлесіп, контент жасайды</div></div></header>
+<header><div class="logo">💡</div><div><h1>ЖИ <span>команда</span></h1><div class="sub">Өздері сөйлесіп, контент пен видео жасайды</div></div></header>
 <div class="grid" id="grid"></div>
 <div class="box"><b>🎯 Видео тақырыбы</b>
 <input id="topic" placeholder="Мысалы: үйде ақша үнемдеудің 3 жолы">
@@ -33,11 +38,19 @@ h1{font-size:20px;margin:0}h1 span{color:#60a5fa}.sub{color:#9fb0c7;font-size:12
 <div class="feed" id="feed"></div>
 <div class="final" id="final"><h2>✅ Дайын контент! Мақұлдайсың ба?</h2><pre id="pack"></pre>
 <div class="row"><button class="btn green" onclick="approve()">✅ Мақұлдаймын</button><button class="btn red" onclick="run()">🔄 Қайта жаса</button></div>
-<div class="row" id="after" style="display:none">
-<button class="btn" onclick="copyCap()">📋 Атау+сипаттама көшіру</button>
-<button class="btn" onclick="dl()">⬇️ Сценарий жүктеу</button>
+<div id="after" style="display:none">
+<button class="big" id="videoBtn" onclick="makeVideo()" style="background:linear-gradient(90deg,#fe2c55,#7c3aed)">🎬 Видеоны өздерің жасаңдар!</button>
+<canvas id="cv" width="720" height="1280"></canvas>
+<div class="prog" id="prog"><i id="progBar"></i></div>
+<video id="preview" controls playsinline></video>
+<div class="row" id="dlRow" style="display:none">
+<button class="btn pink" onclick="dlVideo()">⬇️ Видеоны жүктеу</button>
 <button class="btn green" onclick="window.open('https://www.tiktok.com/upload','_blank')">🎵 TikTok-қа жүктеу</button></div>
-<p style="color:#9fb0c7;font-size:12px">Видео файлын студияңның «Видео» бөлімінде сценариймен жасап, сосын TikTok-қа саласың. TikTok автоматты салуға рұқсат бермейді, сондықтан соңғы батырманы өзің басасың.</p></div>
+<div class="row">
+<button class="btn" onclick="copyCap()">📋 Атау+сипаттама көшіру</button>
+<button class="btn" onclick="dl()">⬇️ Сценарий жүктеу</button></div>
+</div>
+<p style="color:#9fb0c7;font-size:12px">Видео осы жерде жасалады. TikTok автоматты салуға рұқсат бермейді, сондықтан жүктеп алып, соңғы батырманы өзің басасың.</p></div>
 </div><script>
 const W='https://3dauavirtualstudioai.fokuskadam.workers.dev';
 const A=[
@@ -46,11 +59,12 @@ const A=[
 {name:'Ержан',role:'🎤 Дауыс мәтіні',img:'erzhan.jpg',ep:'/speak-male'},
 {name:'СяоСяо',role:'🎬 Монтаж',img:'xiaoxiao.jpg',ep:'/speak'},
 {name:'Медина',role:'📣 Жариялау',img:'medina.jpg',ep:'/speak'}];
-let R={},audio=null;
+let R={},audio=null,videoBlob=null,videoUrl=null,videoExt='mp4';
 grid.innerHTML=A.map((a,i)=>`<button class="agent ${i==4?'wide':''}" id="ag${i}"><img src="${a.img}"><span class="shade"></span><span class="badge" id="bd${i}">● Сөйлеп жатыр</span><span class="info"><b>${a.name}</b><small>${a.role}</small></span></button>`).join('');
-async function ai(t){let r=await fetch(W+'/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})});let d=await r.json();return d.candidates[0].content.parts[0].text.replace(/\*\*/g,'').trim()}
-async function speak(i,t){try{if(audio)audio.pause();let r=await fetch(W+A[i].ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t.slice(0,190)})});if(!r.ok)return;audio=new Audio(URL.createObjectURL(await r.blob()));await new Promise(res=>{audio.onended=res;audio.play().catch(res)})}catch(e){}}
-function msg(i,t){feed.innerHTML+=`<div class="msg"><img src="${A[i].img}"><div><b>${A[i].name}</b><p>${t}</p></div></div>`;window.scrollTo(0,document.body.scrollHeight)}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+async function ai(t){let r=await fetch(W+'/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:'Тек таза қазақ тілінде жаз. '+t})});let d=await r.json();return d.candidates[0].content.parts[0].text.replace(/\*\*/g,'').trim()}
+async function speak(i,t){try{if(audio)audio.pause();let r=await fetch(W+A[i].ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t.slice(0,190)})});if(!r.ok)return;audio=new Audio(URL.createObjectURL(await r.blob()));await new Promise(res=>{audio.onended=res;audio.onerror=res;audio.play().catch(res)})}catch(e){}}
+function msg(i,t){feed.innerHTML+=`<div class="msg"><img src="${A[i].img}"><div><b>${A[i].name}</b><p>${esc(t)}</p></div></div>`;window.scrollTo(0,document.body.scrollHeight)}
 async function step(i,prompt,sayFirst){
  document.querySelectorAll('.agent').forEach(e=>e.classList.remove('active'));
  let el=document.getElementById('ag'+i);el.classList.add('active');document.getElementById('bd'+i).textContent='● Сөйлеп жатыр';
@@ -61,11 +75,12 @@ async function step(i,prompt,sayFirst){
 async function run(){
  let topic=document.getElementById('topic').value.trim();if(!topic){alert('Тақырып жаз!');return}
  go.disabled=true;feed.innerHTML='';final.style.display='none';after.style.display='none';
+ dlRow.style.display='none';preview.style.display='none';cv.style.display='none';
  document.querySelectorAll('.agent').forEach(e=>e.classList.remove('done','active'));
  try{
  R.idea=await step(0,`Сен Айсұлтансың. Тақырып: ${topic}. Аудитория: ${aud.value}. TikTok видеоға 1 күшті идея ұсын, бірінші сөйлемі ілмек болсын. Қазақша, қысқа, 3 сөйлем.`,'Команда, тыңдаңдар! Мен идея таптым!');
  R.script=await step(1,`Сен Мөлдірсің. Мына идеяны 30 секундтық TikTok сценарийге айналдыр, кадрларға бөл: ${R.idea}. Қазақша қысқа.`,'Айсұлтан, керемет! Енді мен сценарий жазамын.');
- R.voice=await step(2,`Сен Ержансың. Мына сценарийден диктор оқитын таза мәтінді ғана жаз, 70 сөзден аспасын: ${R.script}`,'Сценарий дайын! Мен дауыс мәтінін дайындаймын.');
+ R.voice=await step(2,`Сен Ержансың. Мына сценарийден диктор оқитын таза мәтінді ғана жаз, 70 сөзден аспасын, тақырыпсыз: ${R.script}`,'Сценарий дайын! Мен дауыс мәтінін дайындаймын.');
  R.montage=await step(3,`Сен СяоСяосың. Мына сценарийге монтаж жоспарын жаз: кадр, субтитр, музыка. Қысқа тізім: ${R.script}`,'Мен монтаж жоспарын жасаймын!');
  R.publish=await step(4,`Сен Мединасың. Мына видеоға TikTok атауы, сипаттама және 5 хэштег жаз: ${R.idea}`,'Ал мен атау мен хэштег дайындаймын!');
  pack.textContent='🎤 ДИКТОР МӘТІНІ:\n'+R.voice+'\n\n🎬 МОНТАЖ:\n'+R.montage+'\n\n📱 ЖАРИЯЛАУ:\n'+R.publish;
@@ -73,7 +88,93 @@ async function run(){
  await speak(4,'Ержан, контент дайын! Мақұлдайсың ба?');
  }catch(e){msg(0,'Қате болды, қайталап көр.')}
  go.disabled=false}
-function approve(){after.style.display='flex';speak(4,'Керемет! Енді TikTok-қа жүктей бер!')}
-function copyCap(){navigator.clipboard.writeText(R.publish);alert('Көшірілді! TikTok-та қойып жібер.')}
+function approve(){after.style.display='block';speak(4,'Керемет! Енді видеоны жасаймыз!');videoBtn.scrollIntoView({behavior:'smooth'})}
+async function copyCap(){try{await navigator.clipboard.writeText(R.publish);alert('Көшірілді! TikTok-та қойып жібер.')}catch(e){prompt('Көшіріп ал:',R.publish)}}
 function dl(){let b=new Blob([pack.textContent],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='ji-komanda-kontent.txt';a.click()}
+
+/* 🎬 Видео жасау: мәтін + Айгүл дауысы */
+const ctx=cv.getContext('2d');
+function draw(txt,p){
+ const Wd=720,H=1280;
+ const g=ctx.createLinearGradient(0,0,Wd,H);
+ g.addColorStop(0,'#2b1055');g.addColorStop(.55,'#7b2ff7');g.addColorStop(1,'#f107a3');
+ ctx.fillStyle=g;ctx.fillRect(0,0,Wd,H);
+ ctx.fillStyle='#ffffff18';
+ [[120,220,170],[640,480,110],[150,1050,220],[610,1120,90]].forEach(([x,y,r],i)=>{
+ ctx.beginPath();ctx.arc(x,y+Math.sin(p*Math.PI+i)*30,r,0,7);ctx.fill();});
+ ctx.font='900 58px system-ui';ctx.textAlign='left';ctx.textBaseline='middle';
+ const rows=[[]];let width=0;
+ txt.split(/\s+/).filter(Boolean).forEach((w,i)=>{
+ const n=ctx.measureText(w+' ').width;
+ if(width+n>Wd*0.84&&width){rows.push([]);width=0;}
+ rows[rows.length-1].push([w,n,i]);width+=n;});
+ const top=H/2-(rows.length-1)*44;
+ ctx.lineJoin='round';ctx.lineWidth=12;ctx.strokeStyle='#000';
+ rows.forEach((r,j)=>{let x=Wd/2-r.reduce((a,w)=>a+w[1],0)/2;
+ r.forEach(([w,n,i])=>{ctx.strokeText(w,x,top+j*88);
+ ctx.fillStyle=i%3===2?'#ffd400':'#fff';ctx.fillText(w,x,top+j*88);x+=n;});});
+}
+function chunks(text){
+ let s=text.replace(/\s+/g,' ').split(/(?<=[.!?])\s+/).filter(Boolean),out=[];
+ s.forEach(x=>{let w=x.split(' ');
+ for(let i=0;i<w.length;i+=7)out.push(w.slice(i,i+7).join(' '));});
+ return out.length?out:[text];}
+async function makeVideo(){
+ if(!R.voice){alert('Алдымен команда контент жасасын!');return}
+ videoBtn.disabled=true;videoBtn.textContent='🎬 СяоСяо монтаждап жатыр...';
+ cv.style.display='block';prog.style.display='block';preview.style.display='none';dlRow.style.display='none';
+ document.getElementById('ag3').classList.add('active');
+ document.getElementById('bd3').textContent='● Монтаждап жатыр';
+ let parts=chunks(R.voice);
+ try{
+  /* әр бөлікке дауыс аламыз */
+  let audios=[];
+  for(let i=0;i<parts.length;i++){
+   progBar.style.width=Math.round(i/parts.length*40)+'%';
+   let r=await fetch(W+'/speak',{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({text:parts[i].slice(0,190)})});
+   if(!r.ok)throw new Error('дауыс алынбады');
+   audios.push(URL.createObjectURL(await r.blob()));}
+  let mime=['video/mp4;codecs=h264,aac','video/mp4','video/webm;codecs=vp8','video/webm']
+   .find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));
+  if(!mime)throw new Error('Бұл браузер видео жазбайды');
+  let ac=new (window.AudioContext||window.webkitAudioContext)();
+  await ac.resume();
+  let dest=ac.createMediaStreamDestination();
+  let stream=cv.captureStream(30);
+  dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+  let rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:2500000}),data=[];
+  rec.ondataavailable=e=>{if(e.data.size)data.push(e.data)};
+  let done=new Promise(r=>rec.onstop=r);
+  draw(parts[0],0);rec.start(250);
+  for(let i=0;i<parts.length;i++){
+   progBar.style.width=(40+Math.round((i+1)/parts.length*60))+'%';
+   let a=new Audio(audios[i]);
+   let src=ac.createMediaElementSource(a);
+   src.connect(dest);src.connect(ac.destination);
+   let start=Date.now();
+   let timer=setInterval(()=>draw(parts[i],Math.min(1,(Date.now()-start)/3000)),200);
+   await new Promise(res=>{a.onended=res;a.onerror=res;a.play().catch(res)});
+   clearInterval(timer);draw(parts[i],1);
+   await new Promise(r=>setTimeout(r,250));}
+  rec.stop();await done;try{ac.close()}catch(e){}
+  videoExt=mime.includes('mp4')?'mp4':'webm';
+  videoBlob=new Blob(data,{type:mime});
+  if(videoUrl)URL.revokeObjectURL(videoUrl);
+  videoUrl=URL.createObjectURL(videoBlob);
+  preview.src=videoUrl;preview.style.display='block';
+  dlRow.style.display='flex';prog.style.display='none';
+  msg(3,'Видео дайын! 🎬 Жүктеп алып, TikTok-қа сала бер!');
+  await speak(3,'Видео дайын! Жүктеп алып, ТикТокқа сала бер!');
+  preview.scrollIntoView({behavior:'smooth'});
+ }catch(e){alert('Видео қатесі: '+e.message);prog.style.display='none';}
+ document.getElementById('ag3').classList.remove('active');
+ document.getElementById('bd3').textContent='✅ Бітті';
+ videoBtn.disabled=false;videoBtn.textContent='🎬 Видеоны қайта жасау';
+}
+function dlVideo(){
+ if(!videoBlob)return;
+ let a=document.createElement('a');a.href=videoUrl;
+ a.download='ji-komanda-tiktok.'+videoExt;a.click();
+ if(videoExt==='webm')alert('⚠️ WEBM шықты. TikTok қабылдамаса, CapCut-пен MP4 қылып экспортта.');}
 </script></body></html>
