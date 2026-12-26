@@ -10,18 +10,6 @@ border:3px solid #263247;background:#0d1424;aspect-ratio:4/4.4}
 @keyframes breathe{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.025) translateY(-6px)}}
 .stage.pop img.main{animation:pop .55s ease}
 @keyframes pop{0%{transform:scale(1.14);opacity:.3}100%{transform:scale(1);opacity:1}}
-/* 👄 Ауыз */
-.mouth{position:absolute;z-index:2;width:13%;height:4.2%;border-radius:50%;
-transform:translate(-50%,-50%) scaleY(.12);transform-origin:center;
-background:radial-gradient(ellipse at 50% 35%,#7f1d2d 0,#450a14 55%,#1c0207 100%);
-box-shadow:inset 0 3px 6px #000c,0 0 0 2px rgba(190,80,90,.35);
-opacity:0;transition:opacity .2s;pointer-events:none}
-.mouth:after{content:"";position:absolute;left:18%;right:18%;top:8%;height:34%;
-border-radius:50%;background:#fff;opacity:.92}
-.stage.speaking .mouth{opacity:1}
-.stage.calibrating{border-color:#ffd400;box-shadow:0 0 28px #ffd40088}
-.stage.calibrating .mouth{opacity:1;transform:translate(-50%,-50%) scaleY(1);
-outline:3px dashed #ffd400;outline-offset:5px}
 .ring{position:absolute;left:50%;top:38%;width:62%;aspect-ratio:1;border:3px solid #22c55e;
 border-radius:50%;transform:translate(-50%,-50%);opacity:0;pointer-events:none;z-index:1}
 .stage.speaking .ring{animation:ringPulse 1.5s ease-out infinite}
@@ -39,20 +27,19 @@ border-radius:50%;transform:translate(-50%,-50%);opacity:0;pointer-events:none;z
 .stage .info{position:absolute;left:18px;bottom:16px;z-index:2}
 .stage .info b{display:block;font-size:34px;text-shadow:0 3px 12px #000}
 .stage .info small{color:#bfdbfe;font-size:17px;font-weight:700}
-.stage .badge{position:absolute;right:14px;top:14px;z-index:2;background:#000c;
+.stage .badge{position:absolute;right:14px;top:14px;z-index:3;background:#000c;
 border-radius:99px;padding:8px 16px;font-size:14px;font-weight:800}
 .stage.speaking .badge{color:#4ade80}
-.dots{display:flex;justify-content:center;gap:12px;margin-top:12px}
-.dot{position:relative;width:56px;height:56px;border-radius:50%;padding:0;border:3px solid #263247;background:none;cursor:pointer}
+/* 👥 Агенттер жоғарыда, сахнаның ішінде */
+.dots{position:absolute;left:12px;top:12px;z-index:3;display:flex;gap:7px;
+background:#00000066;border:1px solid #ffffff33;border-radius:99px;padding:6px}
+.dot{position:relative;width:42px;height:42px;border-radius:50%;padding:0;border:3px solid #ffffff55;background:none;cursor:pointer}
 .dot img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:top;display:block}
-.dot.on{border-color:#22c55e;box-shadow:0 0 16px #22c55e;transform:scale(1.14)}
-.dot.done{border-color:#2563eb}
-.dot .tick{position:absolute;right:-4px;top:-4px;width:22px;height:22px;border-radius:50%;
-background:#2563eb;color:#fff;font-size:13px;display:none;place-items:center;font-weight:900}
+.dot.on{border-color:#22c55e;box-shadow:0 0 14px #22c55e;transform:scale(1.16)}
+.dot.done{border-color:#3b82f6}
+.dot .tick{position:absolute;right:-5px;top:-5px;width:19px;height:19px;border-radius:50%;
+background:#2563eb;color:#fff;font-size:11px;display:none;place-items:center;font-weight:900}
 .dot.done .tick{display:grid}
-.mouthBtn{display:block;margin:12px auto 0;border:2px solid #ffd400;background:#2a2205;color:#ffd400;
-border-radius:99px;padding:10px 20px;font-weight:900;font-family:inherit;cursor:pointer}
-.mouthBtn.on{background:#ffd400;color:#111}
 .ticker{position:relative;margin-top:14px;height:66px;border-radius:99px;overflow:hidden;
 background:linear-gradient(90deg,#0d2b1a,#0b1b33 30%,#2a0a2e);
 border:2px solid #22c55e;box-shadow:0 0 18px #22c55e55}
@@ -91,12 +78,6 @@ background:linear-gradient(180deg,#3b82f6,#2563eb);font-size:18px;transition:.3s
 .btn{flex:1;border:0;border-radius:12px;padding:13px;background:#2563eb;color:#fff;font-weight:800;font-family:inherit;cursor:pointer}
 .btn.green{background:#16a34a}.btn.red{background:#334155}.btn.pink{background:#fe2c55}
 .btn:disabled{opacity:.5}
-.fileBox{margin-top:10px;background:#0d1424;border:1px dashed #334155;border-radius:14px;padding:12px}
-.fileBox label{font-weight:800;display:block;margin-bottom:6px}
-.fileBox input{width:100%;color:#dbeafe}
-.fileBox small{color:#9fb0c7}
-.checkRow{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:800}
-.checkRow input{width:26px;height:26px;accent-color:#22c55e}
 #cv{width:100%;max-width:280px;aspect-ratio:9/16;background:#000;border-radius:16px;display:none;margin:12px auto}
 #preview{width:100%;max-width:280px;aspect-ratio:9/16;background:#000;border-radius:16px;display:none;margin:12px auto}
 .prog{height:14px;background:#1a1e26;border-radius:99px;overflow:hidden;margin-top:10px;display:none}
@@ -104,17 +85,15 @@ background:linear-gradient(180deg,#3b82f6,#2563eb);font-size:18px;transition:.3s
 </style></head><body><div class="app">
 <header><div class="logo">💡</div><div><h1>ЖИ <span>команда</span></h1><div class="sub">Өздері сөйлесіп, контент пен видео жасайды</div></div></header>
 
-<div class="stage" id="stage" onclick="stageClick(event)">
+<div class="stage" id="stage">
 <img class="main" id="stageImg" src="aisultan.jpg">
 <span class="ring"></span><span class="ring r2"></span>
-<span class="mouth" id="mouth"></span>
 <span class="shade"></span>
+<div class="dots" id="dots"></div>
 <span class="badge" id="stageBadge">● Дайын</span>
 <span class="info"><b id="stageName">Айсұлтан</b><small id="stageRole">💡 Идея</small></span>
 <span class="eq"><i></i><i></i><i></i><i></i><i></i></span>
 </div>
-<div class="dots" id="dots"></div>
-<button class="mouthBtn" id="mouthBtn" onclick="toggleCalibrate()">👄 Ауыз орнын қою</button>
 
 <div class="ticker" id="ticker">
 <div class="sticker">💬</div>
@@ -137,13 +116,6 @@ background:linear-gradient(180deg,#3b82f6,#2563eb);font-size:18px;transition:.3s
 <div class="final" id="final"><h2>✅ Дайын контент! Мақұлдайсың ба?</h2><pre id="pack"></pre>
 <div class="row"><button class="btn green" onclick="approve()">✅ Мақұлдаймын</button><button class="btn red" onclick="run()">🔄 Қайта жаса</button></div>
 <div id="after" style="display:none">
-<div class="fileBox"><label>🎨 Фон фотосы</label>
-<input id="bgPics" type="file" accept="image/*" multiple>
-<small>Бірнеше фото таңдасаң, кезекпен ауысып тұрады.</small></div>
-<div class="fileBox"><label>🎵 Музыка</label>
-<input id="musicFile" type="file" accept="audio/*">
-<small>Өз музыкаңды сал. Салмасаң жеңіл ырғақ өзі қосылады.</small></div>
-<label class="checkRow"><input type="checkbox" id="showFace" checked> 👤 Ержанның беті шықсын</label>
 <button class="big" id="videoBtn" onclick="makeVideo()" style="background:linear-gradient(90deg,#fe2c55,#7c3aed)">🎬 Видеоны өздерің жасаңдар!</button>
 <canvas id="cv" width="720" height="1280"></canvas>
 <div class="prog" id="prog"><i id="progBar"></i></div>
@@ -155,50 +127,27 @@ background:linear-gradient(180deg,#3b82f6,#2563eb);font-size:18px;transition:.3s
 <button class="btn" onclick="copyCap()">📋 Атау+сипаттама көшіру</button>
 <button class="btn" onclick="dl()">⬇️ Сценарий жүктеу</button></div>
 </div>
-<p style="color:#9fb0c7;font-size:12px">Видео осы жерде жасалады. TikTok автоматты салуға рұқсат бермейді, сондықтан жүктеп алып, соңғы батырманы өзің басасың.</p></div>
+<p style="color:#9fb0c7;font-size:12px">Видео осы жерде жасалады. Дизайн мен музыканы СяоСяо өзі ойластырады. TikTok автоматты салуға рұқсат бермейді, сондықтан жүктеп алып, соңғы батырманы өзің басасың.</p></div>
 </div><script>
 const W='https://3dauavirtualstudioai.fokuskadam.workers.dev';
 const A=[
-{name:'Айсұлтан',role:'💡 Идея',img:'aisultan.jpg',ep:'/speak-boy',mouth:[50,42]},
-{name:'Мөлдір',role:'✒️ Сценарий',img:'moldir.jpg',ep:'/speak',mouth:[56,57]},
-{name:'Ержан',role:'🎤 Дауыс мәтіні',img:'erzhan.jpg',ep:'/speak-male',mouth:[50,45]},
-{name:'СяоСяо',role:'🎬 Монтаж',img:'xiaoxiao.jpg',ep:'/speak',mouth:[50,48]},
-{name:'Медина',role:'📣 Жариялау',img:'medina.jpg',ep:'/speak',mouth:[50,50]}];
-let R={},audio=null,videoBlob=null,videoUrl=null,videoExt='mp4',TOPIC='',faceImg=null,curStage=0,calibrating=false;
-try{let saved=JSON.parse(localStorage.getItem('ji_mouths')||'[]');
- saved.forEach((m,i)=>{if(m)A[i].mouth=m;});}catch(e){}
+{name:'Айсұлтан',role:'💡 Идея',img:'aisultan.jpg',ep:'/speak-boy'},
+{name:'Мөлдір',role:'✒️ Сценарий',img:'moldir.jpg',ep:'/speak'},
+{name:'Ержан',role:'🎤 Дауыс мәтіні',img:'erzhan.jpg',ep:'/speak-male'},
+{name:'СяоСяо',role:'🎬 Монтаж',img:'xiaoxiao.jpg',ep:'/speak'},
+{name:'Медина',role:'📣 Жариялау',img:'medina.jpg',ep:'/speak'}];
+let R={},audio=null,videoBlob=null,videoUrl=null,videoExt='mp4',TOPIC='',curStage=0;
 dots.innerHTML=A.map((a,i)=>`<button class="dot" id="dot${i}" onclick="showStage(${i})"><img src="${a.img}"><span class="tick">✓</span></button>`).join('');
-(function(){let im=new Image();im.onload=()=>faceImg=im;im.src='erzhan.jpg';})();
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function toggleTopic(force){
  if(typeof force==='boolean')topicBox.classList.toggle('closed',force);
  else topicBox.classList.toggle('closed');}
-function placeMouth(){
- let m=A[curStage].mouth;
- mouth.style.left=m[0]+'%';mouth.style.top=m[1]+'%';}
-function toggleCalibrate(){
- calibrating=!calibrating;
- stage.classList.toggle('calibrating',calibrating);
- mouthBtn.classList.toggle('on',calibrating);
- mouthBtn.textContent=calibrating?'👄 Енді '+A[curStage].name+'ның аузын бас!':'👄 Ауыз орнын қою';
- placeMouth();}
-function stageClick(e){
- if(!calibrating)return;
- let r=stage.getBoundingClientRect();
- let x=Math.round((e.clientX-r.left)/r.width*100);
- let y=Math.round((e.clientY-r.top)/r.height*100);
- A[curStage].mouth=[x,y];placeMouth();
- try{localStorage.setItem('ji_mouths',JSON.stringify(A.map(a=>a.mouth)))}catch(err){}
- msg(curStage,'Ауызым осында! 👄 Енді сөйлегенде жыбырлайды.');
- speak(curStage,'Сәлем! Ауызымды көріп тұрсың ба? Мен тірі адамдай сөйлеймін!');}
 function showStage(i,speaking){
  curStage=i;
  stageImg.src=A[i].img;stageName.textContent=A[i].name;stageRole.textContent=A[i].role;
  stage.classList.remove('pop');void stage.offsetWidth;stage.classList.add('pop');
  stage.classList.toggle('speaking',!!speaking);
  stageBadge.textContent=speaking?'● Сөйлеп жатыр':'● Дайын';
- placeMouth();
- if(calibrating)mouthBtn.textContent='👄 Енді '+A[i].name+'ның аузын бас!';
  A.forEach((a,j)=>document.getElementById('dot'+j).classList.toggle('on',j===i));}
 showStage(0,false);
 
@@ -257,33 +206,27 @@ function fallback(i){
  `${t} 🔥 Соңына дейін қарадың ба? Пікір жаз!\n#қазақша #тикток #пайдалы #кеңес #қазақстан`
  ][i];}
 
-/* 👄 Ауыз дауыстың қаттылығына қарай ашылады */
-let mouthRAF=null;
-function animateMouth(analyser){
- cancelAnimationFrame(mouthRAF);
+let headRAF=null;
+function animateHead(analyser){
+ cancelAnimationFrame(headRAF);
  let data=new Uint8Array(analyser.frequencyBinCount),t0=Date.now();
  function frame(){
   analyser.getByteFrequencyData(data);
   let sum=0;for(let k=2;k<40;k++)sum+=data[k];
   let level=Math.min(1,(sum/38)/140);
-  let open=.12+level*1.15;
-  mouth.style.transform=`translate(-50%,-50%) scaleY(${open}) scaleX(${1-level*.12})`;
   let t=(Date.now()-t0)/1000;
   stageImg.style.transform=
    `scale(${1.04+level*.015}) translateY(${Math.sin(t*7)*4-level*5}px) rotate(${Math.sin(t*3.1)*1.1}deg)`;
-  mouthRAF=requestAnimationFrame(frame);}
+  headRAF=requestAnimationFrame(frame);}
  frame();}
-function stopMouth(){
- cancelAnimationFrame(mouthRAF);
- mouth.style.transform='translate(-50%,-50%) scaleY(.12)';
- stageImg.style.transform='';}
+function stopHead(){cancelAnimationFrame(headRAF);stageImg.style.transform='';}
 async function speak(i,t){
  showStage(i,true);
  try{
   if(audio)audio.pause();
   let r=await fetch(W+A[i].ep,{method:'POST',headers:{'Content-Type':'application/json'},
   body:JSON.stringify({text:kkText(t).slice(0,190)})});
-  if(!r.ok){stopMouth();return;}
+  if(!r.ok){stopHead();return;}
   audio=new Audio(URL.createObjectURL(await r.blob()));
   try{
    let ac=new (window.AudioContext||window.webkitAudioContext)();
@@ -291,20 +234,18 @@ async function speak(i,t){
    let src=ac.createMediaElementSource(audio);
    let analyser=ac.createAnalyser();analyser.fftSize=256;
    src.connect(analyser);analyser.connect(ac.destination);
-   animateMouth(analyser);
-   audio.onended=()=>{stopMouth();try{ac.close()}catch(e){}};
+   animateHead(analyser);
+   audio.onended=()=>{stopHead();try{ac.close()}catch(e){}};
   }catch(e){
-   /* талдау болмаса, ауыз өзі жыбырлайды */
    let fake={frequencyBinCount:64,getByteFrequencyData:d=>{
     for(let k=0;k<d.length;k++)d[k]=60+Math.random()*120;}};
-   animateMouth(fake);
-   audio.onended=stopMouth;}
+   animateHead(fake);audio.onended=stopHead;}
   await new Promise(res=>{
    let old=audio.onended;
    audio.onended=()=>{if(old)old();res();};
-   audio.onerror=()=>{stopMouth();res();};
-   audio.play().catch(()=>{stopMouth();res();});});
- }catch(e){stopMouth();}}
+   audio.onerror=()=>{stopHead();res();};
+   audio.play().catch(()=>{stopHead();res();});});
+ }catch(e){stopHead();}}
 function msg(i,t,err){
  let clean=String(t).replace(/\s+/g,' ').trim();
  track.classList.remove('run');
@@ -342,72 +283,152 @@ async function run(){
  msg(4,'Контент дайын! Мақұлдайсың ба? ✅');
  await speak(4,'Ержан, контент дайын! Мақұлдайсың ба?');
  go.disabled=false}
-function approve(){after.style.display='block';showStage(3,true);msg(3,'Керемет! Фон мен музыканы таңдап, видеоны жаса! 🎬');
- speak(3,'Керемет! Фон мен музыканы таңдап, видеоны жаса!');videoBtn.scrollIntoView({behavior:'smooth'})}
+function approve(){after.style.display='block';showStage(3,true);
+ msg(3,'Керемет! Дизайн мен музыканы өзім ойластырамын! 🎬');
+ speak(3,'Керемет! Дизайн мен музыканы өзім ойластырамын!');
+ videoBtn.scrollIntoView({behavior:'smooth'})}
 async function copyCap(){try{await navigator.clipboard.writeText(R.publish);alert('Көшірілді! TikTok-та қойып жібер.')}catch(e){prompt('Көшіріп ал:',R.publish)}}
 function dl(){let b=new Blob([pack.textContent],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='ji-komanda-kontent.txt';a.click()}
 
+/* 🎨 СяоСяо дизайны өзі ойластырады: әр жолы басқа стиль */
 const ctx=cv.getContext('2d');
-function draw(txt,p,bg){
- const Wd=720,H=1280;
- if(bg){
-  const k=Math.max(Wd/bg.width,H/bg.height)*(1+p*.06),w=bg.width*k,h=bg.height*k;
-  ctx.drawImage(bg,(Wd-w)/2,(H-h)/2,w,h);
-  ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(0,0,Wd,H);
- }else{
-  const g=ctx.createLinearGradient(0,0,Wd,H);
-  g.addColorStop(0,'#2b1055');g.addColorStop(.55,'#7b2ff7');g.addColorStop(1,'#f107a3');
-  ctx.fillStyle=g;ctx.fillRect(0,0,Wd,H);
-  ctx.fillStyle='#ffffff18';
-  [[120,220,170],[640,480,110],[150,1050,220],[610,1120,90]].forEach(([x,y,r],i)=>{
-  ctx.beginPath();ctx.arc(x,y+Math.sin(p*Math.PI+i)*30,r,0,7);ctx.fill();});
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const PALETTES=[
+ ['#2b1055','#7b2ff7','#f107a3','#ffd400'],
+ ['#001219','#005f73','#0a9396','#ee9b00'],
+ ['#1a1a2e','#16213e','#e94560','#ffd369'],
+ ['#0f2027','#203a43','#2c5364','#7ee2a8'],
+ ['#3a0ca3','#7209b7','#f72585','#4cc9f0'],
+ ['#132a13','#31572c','#90a955','#ecf39e'],
+ ['#5f0f40','#9a031e','#fb8b24','#e36414'],
+ ['#000428','#004e92','#00c9ff','#92fe9d'],
+ ['#232526','#414345','#f7971e','#ffd200'],
+ ['#0b486b','#3b8686','#79bd9a','#cff09e']];
+const PATTERNS=['circles','stripes','stars','waves','grid','rays','dots','agent'];
+const EMOJIS=['🔥','💡','⭐','🚀','💰','❤️','🎯','✨','👍','📱','🎬','💬'];
+let agentImgs=[];
+A.forEach(a=>{let im=new Image();im.src=a.img;agentImgs.push(im);});
+function makeDesign(){
+ return {
+  pal:pick(PALETTES),
+  pattern:pick(PATTERNS),
+  emoji:pick(EMOJIS),
+  textY:pick([.38,.5,.62,.72]),
+  fontSize:pick([52,58,64,70]),
+  font:pick(['system-ui','Georgia','Verdana','Impact']),
+  box:Math.random()<.5,
+  angle:Math.random()*Math.PI*2,
+  seed:Math.random()*1000,
+  tempo:pick([380,450,500,580,660]),
+  wave:pick(['sine','triangle','square']),
+  notes:pick([[262,330,392,330],[294,370,440,370],[220,262,330,392],
+              [330,392,494,392],[196,247,294,247],[349,440,523,440]])
+ };}
+function draw(txt,p,design,idx){
+ const Wd=720,H=1280,[c1,c2,c3,hl]=design.pal;
+ const g=ctx.createLinearGradient(
+  Wd/2+Math.cos(design.angle)*Wd/2,H/2+Math.sin(design.angle)*H/2,
+  Wd/2-Math.cos(design.angle)*Wd/2,H/2-Math.sin(design.angle)*H/2);
+ g.addColorStop(0,c1);g.addColorStop(.55,c2);g.addColorStop(1,c3);
+ ctx.fillStyle=g;ctx.fillRect(0,0,Wd,H);
+ ctx.save();
+ if(design.pattern==='agent'){
+  let im=agentImgs[idx%agentImgs.length];
+  if(im.complete&&im.naturalWidth){
+   const k=Math.max(Wd/im.width,H/im.height)*(1.05+p*.08);
+   ctx.globalAlpha=.55;
+   ctx.drawImage(im,(Wd-im.width*k)/2,(H-im.height*k)/2-120,im.width*k,im.height*k);
+   ctx.globalAlpha=1;}
+ }else if(design.pattern==='circles'){
+  ctx.fillStyle='#ffffff20';
+  for(let i=0;i<7;i++){let x=((design.seed*(i+3))%Wd),y=((design.seed*(i+7))%H);
+   ctx.beginPath();ctx.arc(x,y+Math.sin(p*Math.PI+i)*36,60+i*26,0,7);ctx.fill();}
+ }else if(design.pattern==='stripes'){
+  ctx.fillStyle='#ffffff14';
+  for(let i=-4;i<14;i++){ctx.save();ctx.translate(i*110+p*60,0);ctx.rotate(.5);
+   ctx.fillRect(0,-300,46,1900);ctx.restore();}
+ }else if(design.pattern==='stars'||design.pattern==='dots'){
+  ctx.fillStyle='#ffffffcc';ctx.font='34px system-ui';ctx.textAlign='center';
+  for(let i=0;i<26;i++){let x=(design.seed*(i+11))%Wd,y=(design.seed*(i+17))%H;
+   let tw=.5+.5*Math.sin(p*Math.PI*2+i);
+   ctx.globalAlpha=.35+tw*.65;
+   ctx.fillText(design.pattern==='stars'?'✦':'●',x,y);}
+  ctx.globalAlpha=1;
+ }else if(design.pattern==='waves'){
+  for(let w=0;w<4;w++){ctx.beginPath();ctx.strokeStyle='#ffffff2e';ctx.lineWidth=26;
+   for(let x=0;x<=Wd;x+=20){
+    let y=H*.22+w*220+Math.sin(x/90+p*Math.PI*2+w)*44;
+    x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}ctx.stroke();}
+ }else if(design.pattern==='grid'){
+  ctx.strokeStyle='#ffffff1e';ctx.lineWidth=3;
+  for(let x=0;x<=Wd;x+=72){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+  for(let y=0;y<=H;y+=72){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(Wd,y);ctx.stroke();}
+ }else if(design.pattern==='rays'){
+  ctx.translate(Wd/2,H*.42);ctx.rotate(p*.35);
+  ctx.fillStyle='#ffffff16';
+  for(let i=0;i<12;i++){ctx.rotate(Math.PI/6);
+   ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,900,-.11,.11);ctx.fill();}
  }
- if(faceImg&&showFace.checked){
-  const cx=Wd-150,cy=170+Math.sin(p*Math.PI*2)*6,r=92;
-  ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.clip();
-  const k=Math.max((r*2)/faceImg.width,(r*2)/faceImg.height);
-  ctx.drawImage(faceImg,cx-faceImg.width*k/2,cy-faceImg.height*k/2-28,faceImg.width*k,faceImg.height*k);
-  ctx.restore();
-  ctx.lineWidth=7;ctx.strokeStyle='#22c55e';
-  ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke();
- }
- ctx.font='900 58px system-ui';ctx.textAlign='left';ctx.textBaseline='middle';
+ ctx.restore();
+ /* үлкен эмодзи */
+ ctx.font='150px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.globalAlpha=.92;
+ ctx.fillText(design.emoji,Wd/2,H*.17+Math.sin(p*Math.PI*2)*14);
+ ctx.globalAlpha=1;
+ /* мәтін */
+ const fs=design.fontSize;
+ ctx.font='900 '+fs+'px '+design.font;ctx.textAlign='left';ctx.textBaseline='middle';
  const rows=[[]];let width=0;
  txt.split(/\s+/).filter(Boolean).forEach((w,i)=>{
  const n=ctx.measureText(w+' ').width;
  if(width+n>Wd*0.84&&width){rows.push([]);width=0;}
  rows[rows.length-1].push([w,n,i]);width+=n;});
- const top=H*0.68-(rows.length-1)*44;
+ const lineH=fs*1.45,top=H*design.textY-(rows.length-1)*lineH/2;
+ if(design.box){
+  ctx.fillStyle='rgba(0,0,0,.55)';
+  let bh=rows.length*lineH+44;
+  ctx.beginPath();ctx.roundRect(36,top-lineH/2-22,Wd-72,bh,34);ctx.fill();
+  ctx.strokeStyle=hl;ctx.lineWidth=4;ctx.stroke();}
  ctx.lineJoin='round';ctx.lineWidth=12;ctx.strokeStyle='#000';
  rows.forEach((r,j)=>{let x=Wd/2-r.reduce((a,w)=>a+w[1],0)/2;
- r.forEach(([w,n,i])=>{ctx.strokeText(w,x,top+j*88);
- ctx.fillStyle=i%3===2?'#ffd400':'#fff';ctx.fillText(w,x,top+j*88);x+=n;});});
+ r.forEach(([w,n,i])=>{ctx.strokeText(w,x,top+j*lineH);
+ ctx.fillStyle=i%3===2?hl:'#fff';ctx.fillText(w,x,top+j*lineH);x+=n;});});
+ /* төменгі жолақ */
+ ctx.fillStyle=hl;ctx.fillRect(0,H-16,Wd*p,16);
 }
 function chunks(text){
  let s=kkText(text).replace(/\s+/g,' ').split(/(?<=[.!?])\s+/).filter(Boolean),out=[];
  s.forEach(x=>{let w=x.split(' ');
  for(let i=0;i<w.length;i+=7)out.push(w.slice(i,i+7).join(' '));});
  return out.length?out:[text];}
-function startBeat(ac,dest){
- let gain=ac.createGain();gain.gain.value=.12;gain.connect(dest);gain.connect(ac.destination);
- let notes=[262,330,392,330],step=0;
+function startMusic(ac,dest,design){
+ let gain=ac.createGain();gain.gain.value=.1;gain.connect(dest);gain.connect(ac.destination);
+ let step=0;
  let timer=setInterval(()=>{
+  let note=design.notes[step%design.notes.length];
   let o=ac.createOscillator(),g=ac.createGain();
-  o.type='sine';o.frequency.value=notes[step%4];
-  g.gain.setValueAtTime(.9,ac.currentTime);
-  g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.35);
-  o.connect(g);g.connect(gain);o.start();o.stop(ac.currentTime+.4);step++;
- },500);
+  o.type=design.wave;o.frequency.value=note;
+  g.gain.setValueAtTime(.8,ac.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.34);
+  o.connect(g);g.connect(gain);o.start();o.stop(ac.currentTime+.38);
+  if(step%4===0){
+   let b=ac.createOscillator(),bg=ac.createGain();
+   b.type='sine';b.frequency.value=note/2;
+   bg.gain.setValueAtTime(.9,ac.currentTime);
+   bg.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.5);
+   b.connect(bg);bg.connect(gain);b.start();b.stop(ac.currentTime+.55);}
+  step++;
+ },design.tempo);
  return ()=>clearInterval(timer);}
 async function makeVideo(){
  if(!R.voice){alert('Алдымен команда контент жасасын!');return}
  videoBtn.disabled=true;videoBtn.textContent='🎬 СяоСяо монтаждап жатыр...';
  cv.style.display='block';prog.style.display='block';preview.style.display='none';dlRow.style.display='none';
  showStage(3,true);stageBadge.textContent='● Монтаждап жатыр';
- msg(3,'Монтаж басталды! 🎬');
+ let design=makeDesign();
+ msg(3,'Монтаж басталды! Жаңа дизайн ойластырдым 🎨 '+design.emoji);
  let parts=chunks(R.voice);
  try{
-  let bgs=await Promise.all([...bgPics.files].map(f=>createImageBitmap(f)));
   let audios=[];
   for(let i=0;i<parts.length;i++){
    progBar.style.width=Math.round(i/parts.length*40)+'%';
@@ -423,30 +444,27 @@ async function makeVideo(){
   let dest=ac.createMediaStreamDestination();
   let stream=cv.captureStream(30);
   dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
-  let stopMusic=null,musicAudio=null;
-  if(musicFile.files[0]){
-   musicAudio=new Audio(URL.createObjectURL(musicFile.files[0]));
-   musicAudio.loop=true;musicAudio.volume=.18;
-   let ms=ac.createMediaElementSource(musicAudio);
-   ms.connect(dest);ms.connect(ac.destination);
-   musicAudio.play().catch(()=>{});
-  }else stopMusic=startBeat(ac,dest);
+  let stopMusic=startMusic(ac,dest,design);
   let rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:2500000}),data=[];
   rec.ondataavailable=e=>{if(e.data.size)data.push(e.data)};
   let done=new Promise(r=>rec.onstop=r);
-  draw(parts[0],0,bgs[0]);rec.start(250);
+  draw(parts[0],0,design,0);rec.start(250);
   for(let i=0;i<parts.length;i++){
    progBar.style.width=(40+Math.round((i+1)/parts.length*60))+'%';
+   /* әр кадрда дизайн сәл өзгереді */
+   let frameDesign=Object.assign({},design,{
+    pattern:pick(PATTERNS),emoji:pick(EMOJIS),
+    textY:pick([.42,.55,.66]),seed:Math.random()*1000});
    let a=new Audio(audios[i]);
    let src=ac.createMediaElementSource(a);
    src.connect(dest);src.connect(ac.destination);
-   let start=Date.now(),bg=bgs.length?bgs[i%bgs.length]:null;
-   let timer=setInterval(()=>draw(parts[i],Math.min(1,(Date.now()-start)/3000),bg),200);
+   let start=Date.now();
+   let timer=setInterval(()=>draw(parts[i],
+    Math.min(1,(Date.now()-start)/3000),frameDesign,i),200);
    await new Promise(res=>{a.onended=res;a.onerror=res;a.play().catch(res)});
-   clearInterval(timer);draw(parts[i],1,bg);
+   clearInterval(timer);draw(parts[i],1,frameDesign,i);
    await new Promise(r=>setTimeout(r,250));}
-  if(stopMusic)stopMusic();
-  if(musicAudio)musicAudio.pause();
+  stopMusic();
   rec.stop();await done;try{ac.close()}catch(e){}
   videoExt=mime.includes('mp4')?'mp4':'webm';
   videoBlob=new Blob(data,{type:mime});
@@ -454,12 +472,12 @@ async function makeVideo(){
   videoUrl=URL.createObjectURL(videoBlob);
   preview.src=videoUrl;preview.style.display='block';
   dlRow.style.display='flex';prog.style.display='none';
-  msg(3,'Видео дайын! 🎬 Жүктеп алып, TikTok-қа сала бер!');
-  await speak(3,'Видео дайын! Жүктеп алып, ТикТокқа сала бер!');
+  msg(3,'Видео дайын! 🎬 Дизайн да, музыка да өзімнен!');
+  await speak(3,'Видео дайын! Дизайн да, музыка да өзімнен!');
   preview.scrollIntoView({behavior:'smooth'});
  }catch(e){alert('Видео қатесі: '+e.message);prog.style.display='none';}
  stage.classList.remove('speaking');stageBadge.textContent='✅ Бітті';
- videoBtn.disabled=false;videoBtn.textContent='🎬 Видеоны қайта жасау';
+ videoBtn.disabled=false;videoBtn.textContent='🎬 Басқа дизайнмен қайта жасау';
 }
 function dlVideo(){
  if(!videoBlob)return;
