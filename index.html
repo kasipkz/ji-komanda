@@ -8,15 +8,20 @@ border:3px solid #263247;background:#0d1424;aspect-ratio:4/4.4}
 .stage img.main{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transform-origin:50% 30%}
 .stage:not(.speaking) img.main{animation:breathe 3.4s ease-in-out infinite}
 @keyframes breathe{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.025) translateY(-6px)}}
-.stage.speaking img.main{animation:talk .52s ease-in-out infinite}
-@keyframes talk{
-0%{transform:scale(1.04) translateY(0) rotate(0deg)}
-25%{transform:scale(1.055) translateY(-9px) rotate(-1.1deg)}
-50%{transform:scale(1.04) translateY(2px) rotate(.7deg)}
-75%{transform:scale(1.06) translateY(-7px) rotate(1.1deg)}
-100%{transform:scale(1.04) translateY(0) rotate(0deg)}}
 .stage.pop img.main{animation:pop .55s ease}
 @keyframes pop{0%{transform:scale(1.14);opacity:.3}100%{transform:scale(1);opacity:1}}
+/* 👄 Ауыз */
+.mouth{position:absolute;z-index:2;width:13%;height:4.2%;border-radius:50%;
+transform:translate(-50%,-50%) scaleY(.12);transform-origin:center;
+background:radial-gradient(ellipse at 50% 35%,#7f1d2d 0,#450a14 55%,#1c0207 100%);
+box-shadow:inset 0 3px 6px #000c,0 0 0 2px rgba(190,80,90,.35);
+opacity:0;transition:opacity .2s;pointer-events:none}
+.mouth:after{content:"";position:absolute;left:18%;right:18%;top:8%;height:34%;
+border-radius:50%;background:#fff;opacity:.92}
+.stage.speaking .mouth{opacity:1}
+.stage.calibrating{border-color:#ffd400;box-shadow:0 0 28px #ffd40088}
+.stage.calibrating .mouth{opacity:1;transform:translate(-50%,-50%) scaleY(1);
+outline:3px dashed #ffd400;outline-offset:5px}
 .ring{position:absolute;left:50%;top:38%;width:62%;aspect-ratio:1;border:3px solid #22c55e;
 border-radius:50%;transform:translate(-50%,-50%);opacity:0;pointer-events:none;z-index:1}
 .stage.speaking .ring{animation:ringPulse 1.5s ease-out infinite}
@@ -26,7 +31,7 @@ border-radius:50%;transform:translate(-50%,-50%);opacity:0;pointer-events:none;z
 .eq{position:absolute;right:16px;bottom:18px;z-index:3;display:none;align-items:flex-end;gap:4px;height:38px}
 .stage.speaking .eq{display:flex}
 .eq i{width:6px;border-radius:99px;background:linear-gradient(180deg,#86efac,#16a34a);animation:eqBounce .5s ease-in-out infinite}
-.eq i:nth-child(1){height:40%;animation-delay:0s}.eq i:nth-child(2){height:85%;animation-delay:.1s}
+.eq i:nth-child(1){height:40%}.eq i:nth-child(2){height:85%;animation-delay:.1s}
 .eq i:nth-child(3){height:60%;animation-delay:.2s}.eq i:nth-child(4){height:100%;animation-delay:.05s}
 .eq i:nth-child(5){height:50%;animation-delay:.15s}
 @keyframes eqBounce{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
@@ -45,6 +50,9 @@ border-radius:99px;padding:8px 16px;font-size:14px;font-weight:800}
 .dot .tick{position:absolute;right:-4px;top:-4px;width:22px;height:22px;border-radius:50%;
 background:#2563eb;color:#fff;font-size:13px;display:none;place-items:center;font-weight:900}
 .dot.done .tick{display:grid}
+.mouthBtn{display:block;margin:12px auto 0;border:2px solid #ffd400;background:#2a2205;color:#ffd400;
+border-radius:99px;padding:10px 20px;font-weight:900;font-family:inherit;cursor:pointer}
+.mouthBtn.on{background:#ffd400;color:#111}
 .ticker{position:relative;margin-top:14px;height:66px;border-radius:99px;overflow:hidden;
 background:linear-gradient(90deg,#0d2b1a,#0b1b33 30%,#2a0a2e);
 border:2px solid #22c55e;box-shadow:0 0 18px #22c55e55}
@@ -96,15 +104,17 @@ background:linear-gradient(180deg,#3b82f6,#2563eb);font-size:18px;transition:.3s
 </style></head><body><div class="app">
 <header><div class="logo">💡</div><div><h1>ЖИ <span>команда</span></h1><div class="sub">Өздері сөйлесіп, контент пен видео жасайды</div></div></header>
 
-<div class="stage" id="stage">
+<div class="stage" id="stage" onclick="stageClick(event)">
 <img class="main" id="stageImg" src="aisultan.jpg">
 <span class="ring"></span><span class="ring r2"></span>
+<span class="mouth" id="mouth"></span>
 <span class="shade"></span>
 <span class="badge" id="stageBadge">● Дайын</span>
 <span class="info"><b id="stageName">Айсұлтан</b><small id="stageRole">💡 Идея</small></span>
 <span class="eq"><i></i><i></i><i></i><i></i><i></i></span>
 </div>
 <div class="dots" id="dots"></div>
+<button class="mouthBtn" id="mouthBtn" onclick="toggleCalibrate()">👄 Ауыз орнын қою</button>
 
 <div class="ticker" id="ticker">
 <div class="sticker">💬</div>
@@ -149,24 +159,46 @@ background:linear-gradient(180deg,#3b82f6,#2563eb);font-size:18px;transition:.3s
 </div><script>
 const W='https://3dauavirtualstudioai.fokuskadam.workers.dev';
 const A=[
-{name:'Айсұлтан',role:'💡 Идея',img:'aisultan.jpg',ep:'/speak-boy'},
-{name:'Мөлдір',role:'✒️ Сценарий',img:'moldir.jpg',ep:'/speak'},
-{name:'Ержан',role:'🎤 Дауыс мәтіні',img:'erzhan.jpg',ep:'/speak-male'},
-{name:'СяоСяо',role:'🎬 Монтаж',img:'xiaoxiao.jpg',ep:'/speak'},
-{name:'Медина',role:'📣 Жариялау',img:'medina.jpg',ep:'/speak'}];
-let R={},audio=null,videoBlob=null,videoUrl=null,videoExt='mp4',TOPIC='',faceImg=null,curStage=0;
+{name:'Айсұлтан',role:'💡 Идея',img:'aisultan.jpg',ep:'/speak-boy',mouth:[50,42]},
+{name:'Мөлдір',role:'✒️ Сценарий',img:'moldir.jpg',ep:'/speak',mouth:[56,57]},
+{name:'Ержан',role:'🎤 Дауыс мәтіні',img:'erzhan.jpg',ep:'/speak-male',mouth:[50,45]},
+{name:'СяоСяо',role:'🎬 Монтаж',img:'xiaoxiao.jpg',ep:'/speak',mouth:[50,48]},
+{name:'Медина',role:'📣 Жариялау',img:'medina.jpg',ep:'/speak',mouth:[50,50]}];
+let R={},audio=null,videoBlob=null,videoUrl=null,videoExt='mp4',TOPIC='',faceImg=null,curStage=0,calibrating=false;
+try{let saved=JSON.parse(localStorage.getItem('ji_mouths')||'[]');
+ saved.forEach((m,i)=>{if(m)A[i].mouth=m;});}catch(e){}
 dots.innerHTML=A.map((a,i)=>`<button class="dot" id="dot${i}" onclick="showStage(${i})"><img src="${a.img}"><span class="tick">✓</span></button>`).join('');
 (function(){let im=new Image();im.onload=()=>faceImg=im;im.src='erzhan.jpg';})();
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function toggleTopic(force){
  if(typeof force==='boolean')topicBox.classList.toggle('closed',force);
  else topicBox.classList.toggle('closed');}
+function placeMouth(){
+ let m=A[curStage].mouth;
+ mouth.style.left=m[0]+'%';mouth.style.top=m[1]+'%';}
+function toggleCalibrate(){
+ calibrating=!calibrating;
+ stage.classList.toggle('calibrating',calibrating);
+ mouthBtn.classList.toggle('on',calibrating);
+ mouthBtn.textContent=calibrating?'👄 Енді '+A[curStage].name+'ның аузын бас!':'👄 Ауыз орнын қою';
+ placeMouth();}
+function stageClick(e){
+ if(!calibrating)return;
+ let r=stage.getBoundingClientRect();
+ let x=Math.round((e.clientX-r.left)/r.width*100);
+ let y=Math.round((e.clientY-r.top)/r.height*100);
+ A[curStage].mouth=[x,y];placeMouth();
+ try{localStorage.setItem('ji_mouths',JSON.stringify(A.map(a=>a.mouth)))}catch(err){}
+ msg(curStage,'Ауызым осында! 👄 Енді сөйлегенде жыбырлайды.');
+ speak(curStage,'Сәлем! Ауызымды көріп тұрсың ба? Мен тірі адамдай сөйлеймін!');}
 function showStage(i,speaking){
  curStage=i;
  stageImg.src=A[i].img;stageName.textContent=A[i].name;stageRole.textContent=A[i].role;
  stage.classList.remove('pop');void stage.offsetWidth;stage.classList.add('pop');
  stage.classList.toggle('speaking',!!speaking);
  stageBadge.textContent=speaking?'● Сөйлеп жатыр':'● Дайын';
+ placeMouth();
+ if(calibrating)mouthBtn.textContent='👄 Енді '+A[i].name+'ның аузын бас!';
  A.forEach((a,j)=>document.getElementById('dot'+j).classList.toggle('on',j===i));}
 showStage(0,false);
 
@@ -224,11 +256,55 @@ function fallback(i){
  `Кадрлар жылдам ауысады. Әр сөйлемге үлкен субтитр қойылады. Фонға жеңіл музыка. Ілмек сөзі қызыл түспен бөлінеді.`,
  `${t} 🔥 Соңына дейін қарадың ба? Пікір жаз!\n#қазақша #тикток #пайдалы #кеңес #қазақстан`
  ][i];}
-async function speak(i,t){try{if(audio)audio.pause();
- let r=await fetch(W+A[i].ep,{method:'POST',headers:{'Content-Type':'application/json'},
- body:JSON.stringify({text:kkText(t).slice(0,190)})});
- if(!r.ok)return;audio=new Audio(URL.createObjectURL(await r.blob()));
- await new Promise(res=>{audio.onended=res;audio.onerror=res;audio.play().catch(res)})}catch(e){}}
+
+/* 👄 Ауыз дауыстың қаттылығына қарай ашылады */
+let mouthRAF=null;
+function animateMouth(analyser){
+ cancelAnimationFrame(mouthRAF);
+ let data=new Uint8Array(analyser.frequencyBinCount),t0=Date.now();
+ function frame(){
+  analyser.getByteFrequencyData(data);
+  let sum=0;for(let k=2;k<40;k++)sum+=data[k];
+  let level=Math.min(1,(sum/38)/140);
+  let open=.12+level*1.15;
+  mouth.style.transform=`translate(-50%,-50%) scaleY(${open}) scaleX(${1-level*.12})`;
+  let t=(Date.now()-t0)/1000;
+  stageImg.style.transform=
+   `scale(${1.04+level*.015}) translateY(${Math.sin(t*7)*4-level*5}px) rotate(${Math.sin(t*3.1)*1.1}deg)`;
+  mouthRAF=requestAnimationFrame(frame);}
+ frame();}
+function stopMouth(){
+ cancelAnimationFrame(mouthRAF);
+ mouth.style.transform='translate(-50%,-50%) scaleY(.12)';
+ stageImg.style.transform='';}
+async function speak(i,t){
+ showStage(i,true);
+ try{
+  if(audio)audio.pause();
+  let r=await fetch(W+A[i].ep,{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({text:kkText(t).slice(0,190)})});
+  if(!r.ok){stopMouth();return;}
+  audio=new Audio(URL.createObjectURL(await r.blob()));
+  try{
+   let ac=new (window.AudioContext||window.webkitAudioContext)();
+   await ac.resume();
+   let src=ac.createMediaElementSource(audio);
+   let analyser=ac.createAnalyser();analyser.fftSize=256;
+   src.connect(analyser);analyser.connect(ac.destination);
+   animateMouth(analyser);
+   audio.onended=()=>{stopMouth();try{ac.close()}catch(e){}};
+  }catch(e){
+   /* талдау болмаса, ауыз өзі жыбырлайды */
+   let fake={frequencyBinCount:64,getByteFrequencyData:d=>{
+    for(let k=0;k<d.length;k++)d[k]=60+Math.random()*120;}};
+   animateMouth(fake);
+   audio.onended=stopMouth;}
+  await new Promise(res=>{
+   let old=audio.onended;
+   audio.onended=()=>{if(old)old();res();};
+   audio.onerror=()=>{stopMouth();res();};
+   audio.play().catch(()=>{stopMouth();res();});});
+ }catch(e){stopMouth();}}
 function msg(i,t,err){
  let clean=String(t).replace(/\s+/g,' ').trim();
  track.classList.remove('run');
@@ -252,7 +328,7 @@ async function step(i,prompt,sayFirst){
  return out}
 async function run(){
  TOPIC=document.getElementById('topic').value.trim();if(!TOPIC){alert('Тақырып жаз!');return}
- toggleTopic(true); /* 🎯 тақырып жиналады, сахнаға орын босатылады */
+ toggleTopic(true);
  go.disabled=true;final.style.display='none';after.style.display='none';
  dlRow.style.display='none';preview.style.display='none';cv.style.display='none';
  A.forEach((a,j)=>document.getElementById('dot'+j).classList.remove('done'));
