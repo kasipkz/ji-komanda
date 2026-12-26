@@ -14,15 +14,26 @@ h1{font-size:20px;margin:0}h1 span{color:#60a5fa}.sub{color:#9fb0c7;font-size:12
 .box input,.box select{width:100%;background:#0d1424;border:1px solid #263247;border-radius:12px;color:#fff;padding:12px;margin-top:8px;font-size:16px}
 .big{width:100%;margin-top:10px;border:0;border-radius:14px;padding:15px;background:linear-gradient(90deg,#2563eb,#22c55e);color:#fff;font-weight:900;font-size:16px}
 .big:disabled{opacity:.5}
-/* 💬 Чат: бір қатар, солға-оңға сырғиды */
-.feedTitle{margin:16px 2px 6px;font-weight:900}
-.feed{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px;scrollbar-width:none}
-.feed::-webkit-scrollbar{display:none}
-.msg{flex:0 0 86%;scroll-snap-align:start;display:flex;gap:10px;background:#0d1424;border:1px solid #263247;border-radius:16px;padding:11px;max-height:190px;overflow-y:auto}
-.msg img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:top;flex:0 0 42px}
-.msg b{color:#7dd3fc}.msg p{margin:3px 0 0;color:#dbeafe;line-height:1.45;white-space:pre-wrap}
-.msg.err{border-color:#ef4444}.msg.err b{color:#f87171}
-.feedHint{color:#9fb0c7;font-size:12px;text-align:center;margin-top:-4px}
+/* 💬 Чат жолағы: бір қатар, оңнан солға жылжиды */
+.ticker{position:relative;margin-top:12px;height:66px;border-radius:99px;overflow:hidden;
+background:linear-gradient(90deg,#0d2b1a,#0b1b33 30%,#2a0a2e);
+border:2px solid #22c55e;box-shadow:0 0 18px #22c55e55}
+.ticker:before,.ticker:after{content:"";position:absolute;top:0;bottom:0;width:44px;z-index:3;pointer-events:none}
+.ticker:before{left:0;background:linear-gradient(90deg,#07130c,transparent)}
+.ticker:after{right:0;background:linear-gradient(-90deg,#16071a,transparent)}
+.sticker{position:absolute;left:8px;top:50%;transform:translateY(-50%);z-index:4;
+width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:27px;
+background:radial-gradient(circle at 35% 30%,#86efac,#16a34a 60%,#14532d);
+box-shadow:0 4px 14px #0009;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(-56%) rotate(-6deg)}50%{transform:translateY(-44%) rotate(6deg)}}
+.track{position:absolute;left:0;top:0;height:100%;display:flex;align-items:center;gap:14px;
+padding-left:70px;white-space:nowrap;will-change:transform}
+.track.run{animation:slideLeft linear infinite}
+@keyframes slideLeft{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+.tmsg{display:inline-flex;align-items:center;gap:9px;background:#00000055;
+border:1px solid #ffffff2a;border-radius:99px;padding:7px 16px 7px 7px;font-size:15px}
+.tmsg img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:top}
+.tmsg b{color:#7dd3fc}.tmsg.err b{color:#f87171}
 .final{display:none;margin-top:14px;background:#0c2418;border:1px solid #22c55e;border-radius:18px;padding:14px}
 .final h2{margin:0 0 8px;font-size:17px}.final pre{white-space:pre-wrap;color:#dbeafe;font:14px system-ui;line-height:1.5}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
@@ -33,6 +44,8 @@ h1{font-size:20px;margin:0}h1 span{color:#60a5fa}.sub{color:#9fb0c7;font-size:12
 .fileBox label{font-weight:800;display:block;margin-bottom:6px}
 .fileBox input{width:100%;color:#dbeafe}
 .fileBox small{color:#9fb0c7}
+.checkRow{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:800}
+.checkRow input{width:26px;height:26px;accent-color:#22c55e}
 #cv{width:100%;max-width:280px;aspect-ratio:9/16;background:#000;border-radius:16px;display:none;margin:12px auto}
 #preview{width:100%;max-width:280px;aspect-ratio:9/16;background:#000;border-radius:16px;display:none;margin:12px auto}
 .prog{height:14px;background:#1a1e26;border-radius:99px;overflow:hidden;margin-top:10px;display:none}
@@ -43,11 +56,13 @@ h1{font-size:20px;margin:0}h1 span{color:#60a5fa}.sub{color:#9fb0c7;font-size:12
 <div class="box"><b>🎯 Видео тақырыбы</b>
 <input id="topic" placeholder="Мысалы: үйде ақша үнемдеудің 3 жолы">
 <select id="aud"><option>Барлық адамға</option><option>Жастарға</option><option>Аналарға</option><option>Кәсіпкерлерге</option></select>
-<button class="big" id="go" onclick="run()">🚀 Команда, өздерің жасаңдар!</button></div>
+<button class="big" id="go" onclick="run()">🚀 Команда, өздерің жасаңдар!</button>
 
-<div class="feedTitle">💬 Команда чаты</div>
-<div class="feed" id="feed"></div>
-<div class="feedHint">👈 солға-оңға сырғытып қара 👉</div>
+<div class="ticker" id="ticker">
+<div class="sticker">💬</div>
+<div class="track" id="track"></div>
+</div>
+</div>
 
 <div class="final" id="final"><h2>✅ Дайын контент! Мақұлдайсың ба?</h2><pre id="pack"></pre>
 <div class="row"><button class="btn green" onclick="approve()">✅ Мақұлдаймын</button><button class="btn red" onclick="run()">🔄 Қайта жаса</button></div>
@@ -58,6 +73,7 @@ h1{font-size:20px;margin:0}h1 span{color:#60a5fa}.sub{color:#9fb0c7;font-size:12
 <div class="fileBox"><label>🎵 Музыка</label>
 <input id="musicFile" type="file" accept="audio/*">
 <small>Өз музыкаңды сал. Салмасаң жеңіл ырғақ өзі қосылады.</small></div>
+<label class="checkRow"><input type="checkbox" id="showFace" checked> 👤 Ержанның беті шықсын</label>
 <button class="big" id="videoBtn" onclick="makeVideo()" style="background:linear-gradient(90deg,#fe2c55,#7c3aed)">🎬 Видеоны өздерің жасаңдар!</button>
 <canvas id="cv" width="720" height="1280"></canvas>
 <div class="prog" id="prog"><i id="progBar"></i></div>
@@ -83,7 +99,6 @@ grid.innerHTML=A.map((a,i)=>`<button class="agent ${i==4?'wide':''}" id="ag${i}"
 (function(){let im=new Image();im.onload=()=>faceImg=im;im.src='erzhan.jpg';})();
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 
-/* 🔢 Сандарды қазақша әріппен айту: 990 -> тоғыз жүз тоқсан */
 const KB=['','бір','екі','үш','төрт','бес','алты','жеті','сегіз','тоғыз'],
 KT=['','он','жиырма','отыз','қырық','елу','алпыс','жетпіс','сексен','тоқсан'];
 function kkNum(n){n=Number(n);if(n===0)return 'нөл';let o=[];
@@ -143,27 +158,35 @@ async function speak(i,t){try{if(audio)audio.pause();
  body:JSON.stringify({text:kkText(t).slice(0,190)})});
  if(!r.ok)return;audio=new Audio(URL.createObjectURL(await r.blob()));
  await new Promise(res=>{audio.onended=res;audio.onerror=res;audio.play().catch(res)})}catch(e){}}
+
+/* 💬 Чат: тек бір жолақта, оңнан солға жылжиды */
 function msg(i,t,err){
- let d=document.createElement('div');
- d.className='msg'+(err?' err':'');
- d.innerHTML=`<img src="${A[i].img}"><div><b>${A[i].name}</b><p>${esc(t)}</p></div>`;
- feed.appendChild(d);
- feed.scrollTo({left:feed.scrollWidth,behavior:'smooth'});}
+ let clean=String(t).replace(/\s+/g,' ').trim();
+ track.classList.remove('run');
+ track.innerHTML=`<span class="tmsg ${err?'err':''}"><img src="${A[i].img}"><span><b>${A[i].name}:</b> ${esc(clean)}</span></span>`;
+ void track.offsetWidth;
+ let dur=Math.max(7,Math.min(26,clean.length/7));
+ track.style.animationDuration=dur+'s';
+ track.classList.add('run');}
+msg(0,'Команда дайын! Тақырып жаз да, батырманы бас 🚀');
+
 async function step(i,prompt,sayFirst){
  document.querySelectorAll('.agent').forEach(e=>e.classList.remove('active'));
  let el=document.getElementById('ag'+i);el.classList.add('active');document.getElementById('bd'+i).textContent='● Сөйлеп жатыр';
  msg(i,sayFirst);await speak(i,sayFirst);
  let out;
  try{out=await ai(prompt)}
- catch(e){msg(i,'⚠️ '+e.message+'. Үлгімен жалғастырамын!',true);out=fallback(i);}
+ catch(e){msg(i,'⚠️ '+e.message+'. Үлгімен жалғастырамын!',true);
+  await new Promise(r=>setTimeout(r,2500));out=fallback(i);}
  msg(i,out);await speak(i,out.split('\n')[0]);
  el.classList.remove('active');el.classList.add('done');document.getElementById('bd'+i).textContent='✅ Бітті';
  return out}
 async function run(){
  TOPIC=document.getElementById('topic').value.trim();if(!TOPIC){alert('Тақырып жаз!');return}
- go.disabled=true;feed.innerHTML='';final.style.display='none';after.style.display='none';
+ go.disabled=true;final.style.display='none';after.style.display='none';
  dlRow.style.display='none';preview.style.display='none';cv.style.display='none';
  document.querySelectorAll('.agent').forEach(e=>e.classList.remove('done','active'));
+ ticker.scrollIntoView({behavior:'smooth',block:'center'});
  R.idea=await step(0,`Сен Айсұлтансың. Тақырып: ${TOPIC}. Аудитория: ${aud.value}. TikTok видеоға 1 күшті идея ұсын, бірінші сөйлемі ілмек болсын. Қазақша, қысқа, 3 сөйлем.`,'Команда, тыңдаңдар! Мен идея таптым!');
  R.script=await step(1,`Сен Мөлдірсің. Мына идеяны 30 секундтық TikTok сценарийге айналдыр, кадрларға бөл: ${R.idea}. Қазақша қысқа.`,'Айсұлтан, керемет! Енді мен сценарий жазамын.');
  R.voice=await step(2,`Сен Ержансың. Мына сценарийден диктор оқитын таза мәтінді ғана жаз, 70 сөзден аспасын, тақырыпсыз: ${R.script}`,'Сценарий дайын! Мен дауыс мәтінін дайындаймын.');
@@ -192,17 +215,14 @@ function draw(txt,p,bg){
   [[120,220,170],[640,480,110],[150,1050,220],[610,1120,90]].forEach(([x,y,r],i)=>{
   ctx.beginPath();ctx.arc(x,y+Math.sin(p*Math.PI+i)*30,r,0,7);ctx.fill();});
  }
- if(faceImg){
-  const cx=Wd/2,cy=250+Math.sin(p*Math.PI*2)*8,r=130;
+ if(faceImg&&showFace.checked){
+  const cx=Wd-150,cy=170+Math.sin(p*Math.PI*2)*6,r=92;
   ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.clip();
   const k=Math.max((r*2)/faceImg.width,(r*2)/faceImg.height);
-  ctx.drawImage(faceImg,cx-faceImg.width*k/2,cy-faceImg.height*k/2-40,faceImg.width*k,faceImg.height*k);
+  ctx.drawImage(faceImg,cx-faceImg.width*k/2,cy-faceImg.height*k/2-28,faceImg.width*k,faceImg.height*k);
   ctx.restore();
-  ctx.lineWidth=8;ctx.strokeStyle='#22c55e';
+  ctx.lineWidth=7;ctx.strokeStyle='#22c55e';
   ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke();
-  ctx.font='900 34px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
-  ctx.lineWidth=8;ctx.strokeStyle='#000';ctx.strokeText('Ержан',cx,cy+r+42);
-  ctx.fillStyle='#fff';ctx.fillText('Ержан',cx,cy+r+42);
  }
  ctx.font='900 58px system-ui';ctx.textAlign='left';ctx.textBaseline='middle';
  const rows=[[]];let width=0;
@@ -238,6 +258,7 @@ async function makeVideo(){
  cv.style.display='block';prog.style.display='block';preview.style.display='none';dlRow.style.display='none';
  document.getElementById('ag3').classList.add('active');
  document.getElementById('bd3').textContent='● Монтаждап жатыр';
+ msg(3,'Монтаж басталды! 🎬');
  let parts=chunks(R.voice);
  try{
   let bgs=await Promise.all([...bgPics.files].map(f=>createImageBitmap(f)));
@@ -287,8 +308,8 @@ async function makeVideo(){
   videoUrl=URL.createObjectURL(videoBlob);
   preview.src=videoUrl;preview.style.display='block';
   dlRow.style.display='flex';prog.style.display='none';
-  msg(3,'Видео дайын! 🎬 Фон, бет, музыка бәрі бар!');
-  await speak(3,'Видео дайын! Фон, бет, музыка бәрі бар!');
+  msg(3,'Видео дайын! 🎬 Жүктеп алып, TikTok-қа сала бер!');
+  await speak(3,'Видео дайын! Жүктеп алып, ТикТокқа сала бер!');
   preview.scrollIntoView({behavior:'smooth'});
  }catch(e){alert('Видео қатесі: '+e.message);prog.style.display='none';}
  document.getElementById('ag3').classList.remove('active');
