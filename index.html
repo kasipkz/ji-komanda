@@ -2,20 +2,36 @@
 <style>*{box-sizing:border-box}body{margin:0;background:radial-gradient(600px 400px at 80% 0,#123,#05070d);color:#fff;font:15px system-ui}.app{max-width:520px;margin:auto;padding:14px}
 header{display:flex;align-items:center;gap:10px}.logo{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7dd3fc,#1d4ed8);display:grid;place-items:center;font-size:24px}
 h1{font-size:20px;margin:0}h1 span{color:#60a5fa}.sub{color:#9fb0c7;font-size:12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.agent{position:relative;border:2px solid #263247;border-radius:18px;overflow:hidden;padding:0;background:#0d1424;color:#fff;aspect-ratio:4/3;text-align:left}
-.agent img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
-.shade{position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(transparent,#000d)}
-.info{position:absolute;left:12px;bottom:9px}.info b{display:block}.info small{color:#bfdbfe}
-.agent.active{border-color:#22c55e;box-shadow:0 0 18px #22c55e88}.agent.done{border-color:#2563eb}
-.badge{position:absolute;right:8px;top:8px;background:#000b;border-radius:16px;padding:4px 9px;font-size:11px;display:none}.agent.active .badge,.agent.done .badge{display:block}
-.wide{grid-column:1/-1;width:72%;justify-self:center;aspect-ratio:16/9}
+/* 🎭 Сахна: бір агент жалғыз, үлкен */
+.stage{position:relative;margin-top:14px;border-radius:24px;overflow:hidden;
+border:3px solid #263247;background:#0d1424;aspect-ratio:4/4.4}
+.stage.speaking{border-color:#22c55e;box-shadow:0 0 28px #22c55e88}
+.stage img.main{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.stage.speaking img.main{animation:zoom 2.2s ease-in-out infinite alternate}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+.stage.pop img.main{animation:pop .55s ease}
+@keyframes pop{0%{transform:scale(1.14);opacity:.3}100%{transform:scale(1);opacity:1}}
+.stage .shade{position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(transparent,#000e)}
+.stage .info{position:absolute;left:18px;bottom:16px;z-index:2}
+.stage .info b{display:block;font-size:34px;text-shadow:0 3px 12px #000}
+.stage .info small{color:#bfdbfe;font-size:17px;font-weight:700}
+.stage .badge{position:absolute;right:14px;top:14px;z-index:2;background:#000c;
+border-radius:99px;padding:8px 16px;font-size:14px;font-weight:800}
+.stage.speaking .badge{color:#4ade80}
+.dots{display:flex;justify-content:center;gap:12px;margin-top:12px}
+.dot{position:relative;width:56px;height:56px;border-radius:50%;padding:0;border:3px solid #263247;
+background:none;overflow:visible;cursor:pointer}
+.dot img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:top;display:block}
+.dot.on{border-color:#22c55e;box-shadow:0 0 16px #22c55e;transform:scale(1.14)}
+.dot.done{border-color:#2563eb}
+.dot .tick{position:absolute;right:-4px;top:-4px;width:22px;height:22px;border-radius:50%;
+background:#2563eb;color:#fff;font-size:13px;display:none;place-items:center;font-weight:900}
+.dot.done .tick{display:grid}
 .box{margin-top:14px;background:#0b1b33;border:1px solid #1d4ed8;border-radius:18px;padding:13px}
 .box input,.box select{width:100%;background:#0d1424;border:1px solid #263247;border-radius:12px;color:#fff;padding:12px;margin-top:8px;font-size:16px}
 .big{width:100%;margin-top:10px;border:0;border-radius:14px;padding:15px;background:linear-gradient(90deg,#2563eb,#22c55e);color:#fff;font-weight:900;font-size:16px}
 .big:disabled{opacity:.5}
-/* 💬 Чат жолағы: бір қатар, оңнан солға жылжиды */
-.ticker{position:relative;margin-top:12px;height:66px;border-radius:99px;overflow:hidden;
+.ticker{position:relative;margin-top:14px;height:66px;border-radius:99px;overflow:hidden;
 background:linear-gradient(90deg,#0d2b1a,#0b1b33 30%,#2a0a2e);
 border:2px solid #22c55e;box-shadow:0 0 18px #22c55e55}
 .ticker:before,.ticker:after{content:"";position:absolute;top:0;bottom:0;width:44px;z-index:3;pointer-events:none}
@@ -52,17 +68,24 @@ border:1px solid #ffffff2a;border-radius:99px;padding:7px 16px 7px 7px;font-size
 .prog i{display:block;height:100%;width:0;background:#fe2c55}
 </style></head><body><div class="app">
 <header><div class="logo">💡</div><div><h1>ЖИ <span>команда</span></h1><div class="sub">Өздері сөйлесіп, контент пен видео жасайды</div></div></header>
-<div class="grid" id="grid"></div>
-<div class="box"><b>🎯 Видео тақырыбы</b>
-<input id="topic" placeholder="Мысалы: үйде ақша үнемдеудің 3 жолы">
-<select id="aud"><option>Барлық адамға</option><option>Жастарға</option><option>Аналарға</option><option>Кәсіпкерлерге</option></select>
-<button class="big" id="go" onclick="run()">🚀 Команда, өздерің жасаңдар!</button>
+
+<div class="stage" id="stage">
+<img class="main" id="stageImg" src="aisultan.jpg">
+<span class="shade"></span>
+<span class="badge" id="stageBadge">● Дайын</span>
+<span class="info"><b id="stageName">Айсұлтан</b><small id="stageRole">💡 Идея</small></span>
+</div>
+<div class="dots" id="dots"></div>
 
 <div class="ticker" id="ticker">
 <div class="sticker">💬</div>
 <div class="track" id="track"></div>
 </div>
-</div>
+
+<div class="box"><b>🎯 Видео тақырыбы</b>
+<input id="topic" placeholder="Мысалы: үйде ақша үнемдеудің 3 жолы">
+<select id="aud"><option>Барлық адамға</option><option>Жастарға</option><option>Аналарға</option><option>Кәсіпкерлерге</option></select>
+<button class="big" id="go" onclick="run()">🚀 Команда, өздерің жасаңдар!</button></div>
 
 <div class="final" id="final"><h2>✅ Дайын контент! Мақұлдайсың ба?</h2><pre id="pack"></pre>
 <div class="row"><button class="btn green" onclick="approve()">✅ Мақұлдаймын</button><button class="btn red" onclick="run()">🔄 Қайта жаса</button></div>
@@ -94,10 +117,20 @@ const A=[
 {name:'Ержан',role:'🎤 Дауыс мәтіні',img:'erzhan.jpg',ep:'/speak-male'},
 {name:'СяоСяо',role:'🎬 Монтаж',img:'xiaoxiao.jpg',ep:'/speak'},
 {name:'Медина',role:'📣 Жариялау',img:'medina.jpg',ep:'/speak'}];
-let R={},audio=null,videoBlob=null,videoUrl=null,videoExt='mp4',TOPIC='',faceImg=null;
-grid.innerHTML=A.map((a,i)=>`<button class="agent ${i==4?'wide':''}" id="ag${i}"><img src="${a.img}"><span class="shade"></span><span class="badge" id="bd${i}">● Сөйлеп жатыр</span><span class="info"><b>${a.name}</b><small>${a.role}</small></span></button>`).join('');
+let R={},audio=null,videoBlob=null,videoUrl=null,videoExt='mp4',TOPIC='',faceImg=null,curStage=0;
+dots.innerHTML=A.map((a,i)=>`<button class="dot" id="dot${i}" onclick="showStage(${i})"><img src="${a.img}"><span class="tick">✓</span></button>`).join('');
 (function(){let im=new Image();im.onload=()=>faceImg=im;im.src='erzhan.jpg';})();
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+
+/* 🎭 Сахнаға бір агент шығады */
+function showStage(i,speaking){
+ curStage=i;
+ stageImg.src=A[i].img;stageName.textContent=A[i].name;stageRole.textContent=A[i].role;
+ stage.classList.remove('pop');void stage.offsetWidth;stage.classList.add('pop');
+ stage.classList.toggle('speaking',!!speaking);
+ stageBadge.textContent=speaking?'● Сөйлеп жатыр':'● Дайын';
+ A.forEach((a,j)=>document.getElementById('dot'+j).classList.toggle('on',j===i));}
+showStage(0,false);
 
 const KB=['','бір','екі','үш','төрт','бес','алты','жеті','сегіз','тоғыз'],
 KT=['','он','жиырма','отыз','қырық','елу','алпыс','жетпіс','сексен','тоқсан'];
@@ -158,35 +191,32 @@ async function speak(i,t){try{if(audio)audio.pause();
  body:JSON.stringify({text:kkText(t).slice(0,190)})});
  if(!r.ok)return;audio=new Audio(URL.createObjectURL(await r.blob()));
  await new Promise(res=>{audio.onended=res;audio.onerror=res;audio.play().catch(res)})}catch(e){}}
-
-/* 💬 Чат: тек бір жолақта, оңнан солға жылжиды */
 function msg(i,t,err){
  let clean=String(t).replace(/\s+/g,' ').trim();
  track.classList.remove('run');
  track.innerHTML=`<span class="tmsg ${err?'err':''}"><img src="${A[i].img}"><span><b>${A[i].name}:</b> ${esc(clean)}</span></span>`;
  void track.offsetWidth;
- let dur=Math.max(7,Math.min(26,clean.length/7));
- track.style.animationDuration=dur+'s';
+ track.style.animationDuration=Math.max(7,Math.min(26,clean.length/7))+'s';
  track.classList.add('run');}
 msg(0,'Команда дайын! Тақырып жаз да, батырманы бас 🚀');
 
 async function step(i,prompt,sayFirst){
- document.querySelectorAll('.agent').forEach(e=>e.classList.remove('active'));
- let el=document.getElementById('ag'+i);el.classList.add('active');document.getElementById('bd'+i).textContent='● Сөйлеп жатыр';
+ showStage(i,true);
+ stage.scrollIntoView({behavior:'smooth',block:'start'});
  msg(i,sayFirst);await speak(i,sayFirst);
  let out;
  try{out=await ai(prompt)}
  catch(e){msg(i,'⚠️ '+e.message+'. Үлгімен жалғастырамын!',true);
   await new Promise(r=>setTimeout(r,2500));out=fallback(i);}
  msg(i,out);await speak(i,out.split('\n')[0]);
- el.classList.remove('active');el.classList.add('done');document.getElementById('bd'+i).textContent='✅ Бітті';
+ document.getElementById('dot'+i).classList.add('done');
+ stage.classList.remove('speaking');stageBadge.textContent='✅ Бітті';
  return out}
 async function run(){
  TOPIC=document.getElementById('topic').value.trim();if(!TOPIC){alert('Тақырып жаз!');return}
  go.disabled=true;final.style.display='none';after.style.display='none';
  dlRow.style.display='none';preview.style.display='none';cv.style.display='none';
- document.querySelectorAll('.agent').forEach(e=>e.classList.remove('done','active'));
- ticker.scrollIntoView({behavior:'smooth',block:'center'});
+ A.forEach((a,j)=>document.getElementById('dot'+j).classList.remove('done'));
  R.idea=await step(0,`Сен Айсұлтансың. Тақырып: ${TOPIC}. Аудитория: ${aud.value}. TikTok видеоға 1 күшті идея ұсын, бірінші сөйлемі ілмек болсын. Қазақша, қысқа, 3 сөйлем.`,'Команда, тыңдаңдар! Мен идея таптым!');
  R.script=await step(1,`Сен Мөлдірсің. Мына идеяны 30 секундтық TikTok сценарийге айналдыр, кадрларға бөл: ${R.idea}. Қазақша қысқа.`,'Айсұлтан, керемет! Енді мен сценарий жазамын.');
  R.voice=await step(2,`Сен Ержансың. Мына сценарийден диктор оқитын таза мәтінді ғана жаз, 70 сөзден аспасын, тақырыпсыз: ${R.script}`,'Сценарий дайын! Мен дауыс мәтінін дайындаймын.');
@@ -194,9 +224,11 @@ async function run(){
  R.publish=await step(4,`Сен Мединасың. Мына видеоға TikTok атауы, сипаттама және 5 хэштег жаз: ${R.idea}`,'Ал мен атау мен хэштег дайындаймын!');
  pack.textContent='🎤 ДИКТОР МӘТІНІ:\n'+R.voice+'\n\n🎬 МОНТАЖ:\n'+R.montage+'\n\n📱 ЖАРИЯЛАУ:\n'+R.publish;
  final.style.display='block';final.scrollIntoView({behavior:'smooth'});
+ msg(4,'Контент дайын! Мақұлдайсың ба? ✅');
  await speak(4,'Ержан, контент дайын! Мақұлдайсың ба?');
  go.disabled=false}
-function approve(){after.style.display='block';speak(4,'Керемет! Фон мен музыканы таңдап, видеоны жаса!');videoBtn.scrollIntoView({behavior:'smooth'})}
+function approve(){after.style.display='block';showStage(3,true);msg(3,'Керемет! Фон мен музыканы таңдап, видеоны жаса! 🎬');
+ speak(3,'Керемет! Фон мен музыканы таңдап, видеоны жаса!');videoBtn.scrollIntoView({behavior:'smooth'})}
 async function copyCap(){try{await navigator.clipboard.writeText(R.publish);alert('Көшірілді! TikTok-та қойып жібер.')}catch(e){prompt('Көшіріп ал:',R.publish)}}
 function dl(){let b=new Blob([pack.textContent],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='ji-komanda-kontent.txt';a.click()}
 
@@ -256,8 +288,7 @@ async function makeVideo(){
  if(!R.voice){alert('Алдымен команда контент жасасын!');return}
  videoBtn.disabled=true;videoBtn.textContent='🎬 СяоСяо монтаждап жатыр...';
  cv.style.display='block';prog.style.display='block';preview.style.display='none';dlRow.style.display='none';
- document.getElementById('ag3').classList.add('active');
- document.getElementById('bd3').textContent='● Монтаждап жатыр';
+ showStage(3,true);stageBadge.textContent='● Монтаждап жатыр';
  msg(3,'Монтаж басталды! 🎬');
  let parts=chunks(R.voice);
  try{
@@ -312,8 +343,7 @@ async function makeVideo(){
   await speak(3,'Видео дайын! Жүктеп алып, ТикТокқа сала бер!');
   preview.scrollIntoView({behavior:'smooth'});
  }catch(e){alert('Видео қатесі: '+e.message);prog.style.display='none';}
- document.getElementById('ag3').classList.remove('active');
- document.getElementById('bd3').textContent='✅ Бітті';
+ stage.classList.remove('speaking');stageBadge.textContent='✅ Бітті';
  videoBtn.disabled=false;videoBtn.textContent='🎬 Видеоны қайта жасау';
 }
 function dlVideo(){
